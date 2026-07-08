@@ -1,0 +1,49 @@
+[
+  {
+    "match": "stand movie",
+    "results": [
+      {
+        "torrent": "Stand.Movie.2026.WEB-DL.1080p.mkv",
+        "title": "Стенд / Stand Movie (2026) WEB-DL 1080p",
+        "sid": 150, "pir": 12, "createTime": "2026-06-20T12:00:00"
+      },
+      {
+        "torrent": "Stand.Movie.2026.BDRemux.2160p.mkv",
+        "title": "Стенд / Stand Movie (2026) BDRemux 2160p HDR",
+        "sid": 5, "pir": 1, "createTime": "2026-06-21T12:00:00"
+      },
+      {
+        "title": "Стенд / Stand Movie (2026) CAMRip",
+        "size": 700000000, "sid": 300, "pir": 50,
+        "magnet": "magnet:?xt=urn:btih:00000000000000000000000000000000000000aa&dn=Stand.CAMRip",
+        "createTime": "2026-06-19T12:00:00"
+      },
+      {
+        "title": "Стенд / Stand Movie (2026) WEBRip 1080p [мёртвая]",
+        "size": 1500000000, "sid": 0, "pir": 0,
+        "magnet": "magnet:?xt=urn:btih:00000000000000000000000000000000000000bb&dn=Stand.Dead",
+        "createTime": "2026-05-01T12:00:00"
+      }
+    ]
+  },
+  {
+    "match": "stand anime",
+    "results": [
+      {
+        "torrent": "Stand.Anime.S01.WEB-DL.1080p.RUS.ext",
+        "title": "Стенд Аниме / Stand Anime [S01, 01 из 12] WEB-DL 1080p RUS(ext)",
+        "sid": 40, "pir": 5, "createTime": "2026-06-25T12:00:00"
+      }
+    ]
+  },
+  {
+    "match": "stand series",
+    "results": [
+      {
+        "torrent": "Stand.Series.S01E01-02.WEB-DL.1080p",
+        "title": "Стенд Сериал / Stand Series [S01, 1-2 из 8] WEB-DL 1080p",
+        "sid": 80, "pir": 7, "createTime": "2026-06-28T12:00:00"
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+<svg width="110" height="104" viewBox="0 0 110 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- PALINKA: буква P — стойка из киноплёнки (перфорация с обеих сторон),
+       чаша — бобина с четырьмя одинаковыми отверстиями крестом вокруг ступицы;
+       левое отверстие прячется за плёнкой (плёнка поверх бобины).
+       Белый силуэт под тёмную тему; вырезы прозрачные — работает на любом фоне. -->
+  <defs>
+    <mask id="palinka-p">
+      <rect width="110" height="104" fill="black"/>
+      <!-- чаша-бобина -->
+      <circle cx="63" cy="37" r="35" fill="white"/>
+      <!-- отверстия бобины: 4 одинаковых (r9) ровно крестом на радиусе 20 -->
+      <g fill="black">
+        <circle cx="63" cy="17" r="9"/>
+        <circle cx="83" cy="37" r="9"/>
+        <circle cx="63" cy="57" r="9"/>
+        <circle cx="43" cy="37" r="9"/>
+        <!-- ступица (чуть меньше, чем была) -->
+        <circle cx="63" cy="37" r="6.5"/>
+      </g>
+      <circle cx="63" cy="37" r="2.5" fill="white"/>
+      <!-- стойка-плёнка ПОВЕРХ бобины: левое отверстие выглядывает из-за неё -->
+      <rect x="10" y="2" width="34" height="100" rx="8" fill="white"/>
+      <!-- перфорация с обеих сторон плёнки -->
+      <g fill="black">
+        <rect x="14.5" y="7" width="7" height="5.5" rx="1.6"/>
+        <rect x="14.5" y="19" width="7" height="5.5" rx="1.6"/>
+        <rect x="14.5" y="31" width="7" height="5.5" rx="1.6"/>
+        <rect x="14.5" y="43" width="7" height="5.5" rx="1.6"/>
+        <rect x="14.5" y="55" width="7" height="5.5" rx="1.6"/>
+        <rect x="14.5" y="67" width="7" height="5.5" rx="1.6"/>
+        <rect x="14.5" y="79" width="7" height="5.5" rx="1.6"/>
+        <rect x="14.5" y="91" width="7" height="5.5" rx="1.6"/>
+        <rect x="32.5" y="7" width="7" height="5.5" rx="1.6"/>
+        <rect x="32.5" y="19" width="7" height="5.5" rx="1.6"/>
+        <rect x="32.5" y="31" width="7" height="5.5" rx="1.6"/>
+        <rect x="32.5" y="43" width="7" height="5.5" rx="1.6"/>
+        <rect x="32.5" y="55" width="7" height="5.5" rx="1.6"/>
+        <rect x="32.5" y="67" width="7" height="5.5" rx="1.6"/>
+        <rect x="32.5" y="79" width="7" height="5.5" rx="1.6"/>
+        <rect x="32.5" y="91" width="7" height="5.5" rx="1.6"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="110" height="104" fill="white" mask="url(#palinka-p)"/>
+</svg>

@@ -1,0 +1,8 @@
+[
+  {"q":"Дом дракона","type":"series","anim":0,"rt":60,"seasons":[1,2]},
+  {"q":"Уэнсдэй","type":"series","anim":0,"rt":50,"seasons":[1]},
+  {"q":"Фоллаут","type":"series","anim":0,"rt":60,"seasons":[1]},
+  {"q":"Дюна: Часть вторая","type":"movie","anim":0,"rt":55},
+  {"q":"Оппенгеймер","type":"movie","anim":0,"rt":55},
+  {"q":"Атака титанов","type":"series","anim":1,"rt":24,"seasons":[1]}
+]

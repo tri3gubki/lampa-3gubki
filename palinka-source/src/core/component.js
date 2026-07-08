@@ -1,0 +1,70 @@
+import main from '../components/main'
+import full from '../components/full'
+import category_full from '../components/category/full'
+import category from '../components/category/main'
+import favorite from '../components/favorite'
+import nocomponent from '../components/nocomponent'
+import timetable from '../components/timetable'
+import company from '../components/company'
+import bookmarks from '../components/bookmarks'
+import episodes from '../components/episodes'
+import downloads from '../components/downloads'
+
+let component = {
+    main,
+    full,
+    category,
+    category_full,
+    favorite,
+    nocomponent,
+    timetable,
+    company,
+    bookmarks,
+    episodes,
+    downloads,
+}
+
+/**
+ * Создать компонент
+ * @param {{component:string}} object 
+ * @returns 
+ */
+function create(object){
+    if(component[object.component]){
+        try{
+            return new component[object.component](object)
+        }
+        catch(e){
+            console.log('Component','create error',e.stack)
+
+            return new component.nocomponent(object)
+        }
+    }
+    else{
+        return new component.nocomponent(object)
+    }
+}
+
+/**
+ * Добавить компонент
+ * @param {string} name 
+ * @param {class} comp 
+ */
+function add(name, comp){
+    component[name] = comp
+}
+
+/**
+ * Получить компонент
+ * @param {string} name 
+ * @returns {class}
+ */
+function get(name){
+    return component[name]
+}
+
+export default {
+    create,
+    add,
+    get
+}

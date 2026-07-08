@@ -1,0 +1,1007 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ranking snapshot (corpus) > ★-пики стабильны на выборке корпуса 1`] = `
+[
+  {
+    "label": "Solo Leveling: Поднятие уровня в одиночку 2024",
+    "stars": [
+      {
+        "key": "720",
+        "n": 1,
+        "star": "Ore dake Level Up na Ken | Solo Leveling | Поднятие уровня в одиночку[2024, TV, 12 эп.] WEBRip 720 raw",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Этот неловкий момент 2015",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Этот неловкий момент / Un moment d'égarement / 2015 / ДБ / BDRip (1080p)",
+      },
+      {
+        "key": "720",
+        "n": 2,
+        "star": "Этот неловкий момент / Un moment d'égarement (Жан-Франсуа Рише / Jean-François Richet) [2015, Франция, комедия, BDRip] Dub",
+      },
+      {
+        "key": "remux",
+        "n": 2,
+        "star": "Этот неловкий момент / That Awkward Moment (Том Гормикэн / Tom Gormican) [2014, США, мелодрама, комедия, BDRemux 1080p] Dub + Original Eng + Sub Eng",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Слово пацана. Кровь на асфальте 2023",
+    "stars": [
+      {
+        "key": "4k",
+        "n": 2,
+        "star": "Слово пацана. Кровь на асфальте / Сезон: 1 / Серии: 1-8 из 8 (Жора Крыжовников) [2023, драма, SDR, WEBRip 2160p] + Sub (Rus)",
+      },
+      {
+        "key": "1080",
+        "n": 10,
+        "star": "Слово пацана. Кровь на асфальте / Сезон: 1 / Серии: 1-8 из 8 (Жора Крыжовников) [2023, драма, WEBRip 1080p] + Sub (Rus)",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Король Лев 2: Гордость Симбы 1998",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Король-лев 2: Гордость Симбы / Семья Симбы / The Lion King II: Simba's Pride (Даррел Руни / Darrell Rooney, Роб ЛаДука / Rob LaDuca) [1998, США, Австралия, Мультипликация, BDRip 1080p] Dub + VO (Гланц, Антонов, Визгунов, Живов) MVO (Карусель)+ rus, eng Sub",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Король Лев 2: Гордость Симбы / The Lion King II: Simba's Pride / 1998 / ДБ, ПД, 4 x АП, СТ / Blu-Ray Remux (1080p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Такси 3 2003",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Такси 3 / Taxi 3 (Жерар Кравчик / Gerard Krawczyk) [2003, Франция, боевик, комедия, BDRip 1080p] Dub + MVO (Карусель) + AVO (Гаврилов) + Original Fra + Sub Rus, Eng",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Такси 3 / Taxi 3 (Жерар Кравчик / Gérard Krawczyk) [2003, боевик, комедия, BDRemux]",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Ад в твоих глазах 2017",
+    "stars": [
+      {
+        "key": "720",
+        "n": 1,
+        "star": "Ад в твоих глазах / Demonios tus ojos (2017) WEBRip 720p | GreenРай Studio",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Жизнь Адель 2013",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 1,
+        "star": "Жизнь Адель / La vie d'Adèle - Chapitres 1 et 2 / La vie d'Adele / Blue Is the Warmest Color (Абделатиф Кешиш / Abdelatif Kechiche) [2013, Франция, Бельгия, Испания, драма, мелодрама, BDRip 1080p] Dub + DVO + VO + Original Fra + Sub Rus, Eng",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Жизнь Адель / La vie d'Adèle - Chapitres 1 et 2 / 2013 / ДБ, АП (Матвеев), ЛД, СТ / Blu-Ray Remux (1080p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Мой шумный дом 2016",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Мой шумный дом с привидениями / A Really Haunted Loud House (2023) WEB-DL 1080p | D | VSI Moscow",
+      },
+      {
+        "key": "720",
+        "n": 1,
+        "star": "Мой шумный дом / The Loud House / Сезон: 1 / Серии: 1-8, 10-15, 17-19, 21-26 из 26 (Крис Савино / Chris Savino) [2016, США, комедия, приключения, WEB-DL 720p] Dub (Nickelodeon) + Original + Sub (Eng)",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "狂潮 1976",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 3,
+        "star": "Монстры на каникулах / Hotel Transylvania / 2012 / ДБ, АП (Гаврилов), СТ / 4K, HEVC, HDR, Dolby Vision / Hybrid (2160p)",
+      },
+      {
+        "key": "1080",
+        "n": 5,
+        "star": "Отель / Hotel (2004) WEB-DL 1080p | P2",
+      },
+      {
+        "key": "remux",
+        "n": 9,
+        "star": "Отель «Шевалье» / Hotel Chevalier / 2007 / АП (Сербин), ЛО, СТ / 4K, HEVC, HDR, Dolby Vision P7 / Blu-Ray Remux (2160p)",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Рапунцель: Запутанная история 2010",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 2,
+        "star": "Рапунцель (Запутанная история) / Tangled / 2010 / ДБ, ПД, АП (Гаврилов, Сербин), СТ / 4K, HEVC, HDR, Dolby Vision / Hybrid (2160p)",
+      },
+      {
+        "key": "4k",
+        "n": 1,
+        "star": "Рапунцель: Запутанная история / Tangled (2010) UHD BDRip-HEVC 2160p | 4K | SDR |  D, A | Лицензия",
+      },
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Рапунцель: Запутанная история / Tangled (Натан Грено, Байрон Ховард / Nathan Greno, Byron Howard) [2010, США, мультфильм, мюзикл, приключения, семейный, BDRip 1080p] (Локализованный видеоряд) Dub + DVO + 3x AVO + Ukr + Eng + Sub (Rus, Ukr, Eng)",
+      },
+      {
+        "key": "remux",
+        "n": 2,
+        "star": "Рапунцель: Запутанная история / Tangled (Натан Грено, Байрон Ховард / Nathan Greno, Byron Howard) [2010, США, мюзикл, комедия, семейный, мультфильм, BDRemux 1080p] [Локализованный видеоряд] Dub + DVO + 3x AVO + UKR + ENG + Sub",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Временная петля 2007",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 1,
+        "star": "Временная петля / Los cronocrimenes / Timecrimes (Начо Вигалондо / Nacho Vigalondo) [2007, фантастика, триллер, драма, детектив, BDRip 1080p] DVO (НТВ+)",
+      },
+      {
+        "key": "remux",
+        "n": 2,
+        "star": "Временная петля / Los cronocrimenes / 2007 / ПД, ЛД, СТ / 4K, HEVC, HDR, Dolby Vision P7 / Blu-Ray Remux (2160p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Не смотри вниз 2008",
+    "stars": [
+      {
+        "key": "sd",
+        "n": 1,
+        "star": "Не Смотри Вниз / Don't Look Down / No mires para abajo (Элизео Субиела (Элисео Субьела) / Eliseo Subiela) [2008, Аргентина, Испания, эротика, драма, DVDRip] AVO (Алексеев)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Частная жизнь 2025",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 1,
+        "star": "Частная жизнь / Vie privée / A Private Life (2025) WEB-DL-HEVC 2160p | 4K | HDR10+ | D | CPI Films",
+      },
+      {
+        "key": "1080",
+        "n": 4,
+        "star": "Частная жизнь / Vie privée / A Private Life (2025) WEB-DL 1080p | D | CPI Films",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "На вершине 2026",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 6,
+        "star": "Вершина (На вершине) / Apex / 2026 / ДБ, ПМ, ЛМ, СТ / 4K, HEVC, HDR, Dolby Vision P8 / WEB-DL (2160p)",
+      },
+      {
+        "key": "4k",
+        "n": 3,
+        "star": "Вершина (На вершине) / Apex / 2026 / 2 x ДБ, ПМ, ЛМ, АП (Яроцкий), СТ / 4K, HEVC, SDR / WEB-DL (2160p)",
+      },
+      {
+        "key": "1080",
+        "n": 5,
+        "star": "На вершине / Вершина / Apex (2026) WEB-DLRip 1080p от New-Team | D | WinMedia",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Горячие мамочки 2018",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "Горячие мамочки / MILF (Аксель Лафон / Axelle Laffont) [2018, Франция, Бельгия, комедия, WEB-DL 1080p] Dub + Sub Fra + Original Fra",
+      },
+      {
+        "key": "720",
+        "n": 2,
+        "star": "Горячие мамочки / MILF (Аксель Лафон / Axelle Laffont) [2018, Франция, Бельгия, комедия, WEB-DLRip-AVC] Dub (iTunes)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Приглашение 2026",
+    "stars": [],
+    "type": "movie",
+  },
+  {
+    "label": "Гарфилд в Кино 2024",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 1,
+        "star": "Гарфилд в кино / The Garfield Movie / 2024 / 2 x ДБ, ПМ, СТ / 4K, HEVC, HDR10+ / WEB-DL (2160p)",
+      },
+      {
+        "key": "4k",
+        "n": 2,
+        "star": "Гарфилд в кино / The Garfield Movie / 2024 / ДБ, СТ / 4K, HEVC, SDR / WEB-DL (2160p)",
+      },
+      {
+        "key": "1080",
+        "n": 4,
+        "star": "Гарфилд в кино / The Garfield Movie (2024) WEB-DL 1080p | D",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Метод исключения 2025",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 1,
+        "star": "Метод исключения / Eojjeolsugaeopda (No Other Choice) / 2025 / ДБ, 2 x ПМ, СТ / 4K, HEVC, HDR, HDR10+, Dolby Vision P8 / WEB-DL (2160p)",
+      },
+      {
+        "key": "4k",
+        "n": 1,
+        "star": "Метод исключения / Eojjeolsugaeopda (No Other Choice) / 2025 / ДБ, 2 x ПМ, СТ / 4K, HEVC, SDR / WEB-DL (2160p)",
+      },
+      {
+        "key": "1080",
+        "n": 4,
+        "star": "Метод исключения / Eojjeolsugaeopda / No Other Choice (2025) WEBRip 1080p | P | ВПОДПОЛЬЕ",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Метод исключения / Eojjeolsugaeopda (No Other Choice) / 2025 / ДБ, СТ / 4K, HEVC, SDR / Blu-Ray Remux (2160p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Сопрано 1999",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "Клан Сопрано / The Sopranos [S01] (1999) WEB-DL 1080p | Гоблин",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Клан Сопрано / Семья Сопрано / The Sopranos / Сезон: 1 / Серии: 1-13 (13) (Тимоти Ван Паттен, Джон Паттерсон, Аллен Култер) [1999, США, криминал, драма, BDRemux 1080p] 3 x AVO (Д. Пучков, Ю. Сербин, А. Карповский) + 3 x MVO (Amedia, Fox Crime, НТВ) + Dub (Мост-Видео) + Original + Sub (Rus, Eng)",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Щенячий патруль 2013",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 6,
+        "star": "Щенячий патруль: Мегашенки / PAW Patrol: Mighty Pups (Чарльз Е. Бастьен / Charles E. Bastien) [2018, Канада, США, мультфильм, фантастика, приключения, детский, WEB-DL 1080p] Dub (SDI Media) + MVO (Ukr) + Original (Eng) + Sub (Rus, Ukr, Eng)",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Мамочка 2014",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "Мамочка / Mommy (Ксавье Долан / Xavier Dolan) [2014, Канада, драма, BDRip 1080p] Dub (iTunes) + Sub Fra, Eng + Original Fra",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Репортаж 2007",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 1,
+        "star": "Репортаж / [Rec] (Жауме Балагеро / Jaume Balaguero, Пако Пласа / Paco Plaza) [2007, Испания, ужасы, BDRip 1080p]",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Репортаж / [Rec] / 2007 / ДБ, СТ / Blu-Ray Remux (1080p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Суперкоманда 2013",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 1,
+        "star": "Суперкоманда (Волшебный футбол) / Metegol / 2013 / ДБ, ПМ, СТ / BDRip (1080p)",
+      },
+      {
+        "key": "720",
+        "n": 3,
+        "star": "Суперкоманда / Волшебный футбол / Настольный футбол / Metegol (Хуан Хосе Кампанелла / Juan José Campanella) [2013, Испания, Аргентина, Мультфильм, комедия, приключения, семейный HDRip] Dub",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Демон скорости 2026",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 1,
+        "star": "Демон скорости / Speed Demon (2026) WEB-DL 1080p | L | заКАДРЫ",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Ранго 2011",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 1,
+        "star": "Ранго / Rango / 2011 / ДБ, ПМ, АП (Сербин, Киреев), СТ / 4K, HEVC, Dolby Vision TV / WEB-DL (2160p)",
+      },
+      {
+        "key": "4k",
+        "n": 1,
+        "star": "Ранго / Rango / 2011 / ДБ, ПМ, АП (Сербин, Киреев), СТ / 4K, HEVC, SDR / WEB-DL (2160p)",
+      },
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Ранго / Rango (2011) BDRip 1080p H.265 Ukr/Eng | Sub Ukr/Eng [Extended Cut]",
+      },
+      {
+        "key": "remux",
+        "n": 3,
+        "star": "Ранго (Расширенная Версия) / Rango (Extended Cut) / 2011 / ДБ, АП (Живов), СТ / Blu-Ray Remux (1080p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Выжившая 2017",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 4,
+        "star": "Выжившая (Месть) / Revenge / 2017 / ПМ, СТ / BDRip (1080p)",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Выжившая / Месть / Revenge (Корали Фаржеа / Coralie Fargeat) [2017, Франция, боевик, триллер, BDRemux 1080p] 2х MVO (iTunes, HDRezka Studio) + VO (BadBajo) + Sub (Rus, Eng) + Original Eng",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Экстремо 2021",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "Экстремо / Xtremo (2021) WEB-DL [H.264/1080p] [DVO] [PR]",
+      },
+      {
+        "key": "720",
+        "n": 1,
+        "star": "Экстремо / Xtremo (2021) WEB-DLRip | от NNMClub @ Pazl Voice",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Живая ярость 2026",
+    "stars": [],
+    "type": "movie",
+  },
+  {
+    "label": "Безымянный гангстер 2012",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "Безымянный гангстер: По законам времени / Nameless gangster: Rules of the time / War with crime / Bumchoiwaui Junjaeng (Чон-бин Юн / Jong-bin Yun) [2012, Южная Корея, триллер, криминал, BDRip 1080p] VO den904 Sub Eng",
+      },
+      {
+        "key": "720",
+        "n": 3,
+        "star": "Безымянный гангстер / Bumchoiwaui Junjaeng: Nabbeunnomdeul Jeonsungshidae / Nameless Gangster: Rules of the Time (Юн Чен-бин / Yoon Jong-bin) [2012, Южная Корея, триллер, драма, криминал, BDRip 720p] DVO + Sub Rus, Eng + Original Kor",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Дикий робот 2024",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 4,
+        "star": "Дикий робот / The Wild Robot / 2024 / ДБ, 2 x ПМ, СТ / 4K, HEVC, HDR, HDR10+, Dolby Vision P8 / WEB-DL (2160p)",
+      },
+      {
+        "key": "4k",
+        "n": 1,
+        "star": "Дикий робот / The Wild Robot (2024) UHD WEB-DL-HEVC 2160p | 4K | SDR | D, P | LostFilm, TVShows, RGB",
+      },
+      {
+        "key": "1080",
+        "n": 10,
+        "star": "Дикий робот / The Wild Robot (2024) WEB-DL 1080p от New-Team | P | LostFilm",
+      },
+      {
+        "key": "remux",
+        "n": 6,
+        "star": "Дикий робот / The Wild Robot (2024) BDRemux 1080p 2xUkr/2xEng | Sub Eng",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Прослушка 2002",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Прослушка (1 сезон: 1-13 серии из 13) / The Wire / 2002 / АП (Пучков) / HEVC / BDRip (1080p)",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Под наблюдением / Прослушка / Wire Room (2022) BDRemux 1080p от селезень | D",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "По волчьим законам 2016",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 6,
+        "star": "По волчьим законам (1 сезон: 1-10 серии из 10) / Animal Kingdom / 2016 / ПМ (NewStudio) / WEB-DL (1080p)",
+      },
+      {
+        "key": "720",
+        "n": 5,
+        "star": "По волчьим законам / Animal Kingdom / Сезон: 1 / Серии: 1-10 из 10 (Кристофер Чулак, Реджина Кинг, Джон Уэллс) [2016, США, драма, криминал, WEB-DLRip] MVO (NewStudio)",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "По волчьим законам / Animal Kingdom (Дэвид Мишо / David Michod) [2010, Австралия, триллер, драма, криминал, BDRemux 1080p] MVO + VO (Матвеев) + Sub Rus, Eng + Original Eng",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Голубая планета 2 2017",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 1,
+        "star": "BBC: Голубая планета 2 / Blue Planet II (2017) BDRip [H.265/2160p] [4K, HDR, 10-bit] (Сезон 1, эпизод 1-7 из 7)",
+      },
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "BBC. Голубая планета 2 (1-7 серии из 7) / BBC. Blue Planet II / 2017 / ДБ (Дроздов), ЛМ (ColdFilm), ЛО (Jimmy J.) / BDRip (1080p)",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Голубая планета 2 (1-7 серии из 7) / Blue Planet II (Дэвид Аттенборо / David Attenborough) [2017, BDRemux 2160p (4K UltraHD, HDR)] BBC, Dub (Дроздов), MVO (ColdFilm), VO (JimmyJ.), VO Ukr (Ю.Онишенко) + Sub Rus, Eng + Original Eng",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Сансет бульвар 1950",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "Сансет бульвар / Sunset Blvd. / Sunset Boulevard (Билли Уайлдер / Billy Wilder) [1950, США, Нуар, Драма, BDRip 1080p] 4x MVO + AVO + Sub Rus, Eng + Original Eng",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Сансет бульвар / Sunset Blvd. (Sunset Boulevard) / 1950 / ПМ, СТ / 4K, HEVC, HDR, Dolby Vision P7 / Blu-Ray Remux (2160p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Событие 2021",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 4,
+        "star": "Событие / Levenement / Happening (2021) WEB-DL [H.264/1080p]",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Событие / L'événement / Happening (Одри Диван / Audrey Diwan) [2021, Франция, Драма, BDRemux 1080p] Dub (Кинопоиск HD) + Original (Fra) + Sub (rus, eng)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Холодное сердце 2013",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 2,
+        "star": "Холодное сердце / Frozen / 2013 / ДБ, АП (Живов, Сербин), СТ / 4K, HEVC, HDR, Dolby Vision / Hybrid (2160p)",
+      },
+      {
+        "key": "4k",
+        "n": 1,
+        "star": "Холодное сердце / Frozen / 2013 / ДБ, АП (Живов), СТ / 4K, HEVC, SDR / BDRip (2160p)",
+      },
+      {
+        "key": "1080",
+        "n": 5,
+        "star": "Холодное сердце / Frozen (Крис Бак / Chris Buck, Дженнифер Ли / Jennifer Lee) [2013, США, Мюзикл, фэнтези, комедия, мелодрама, приключения, BDRip 1080p] [Оригинальный видеоряд] Dub (BD CEE) + 2x AVO (Ю. Сербин, Ю.Живов) + Dub (Ukr) + Sub",
+      },
+      {
+        "key": "remux",
+        "n": 2,
+        "star": "Холодное сердце / Frozen (Крис Бак, Дженнифер Ли / Chris Buck, Jennifer Lee) [2013, США, мультфильм, мюзикл, приключения, семейный, BDRemux 1080p] (Локализованный видеоряд) Dub + AVO + UKR + Original (Eng) + Sub",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "耀眼 2026",
+    "stars": [],
+    "type": "tv",
+  },
+  {
+    "label": "Жизнь прекрасна 1997",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 1,
+        "star": "Жизнь прекрасна / Life Is Beautiful / La vita e bella (Роберто Бениньи / Roberto Benigni) [1997, Италия, мелодрама, драма, военный, BDRip 1080p] MVO + Original Ita + Sub Rus",
+      },
+      {
+        "key": "remux",
+        "n": 2,
+        "star": "Жизнь прекрасна (Оригинальная версия) / La Vita e bella (Life Is Beautiful) / 1997 / АП (Белов, Санаев) / Blu-Ray Remux (1080p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Васаби 2001",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 5,
+        "star": "Васаби / Wasabi / 2001 / ДБ, ПД, 2 x ПМ, АП (Володарский), СТ / BDRip (1080p)",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Васаби / Wasabi / 2001 / ДБ, 5 x ПМ, ПД, АП (Володарский, Векшин, Гранкин, Дольский), ЛО, СТ / GER Transfer / Blu-Ray Remux (1080p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Три мушкетёра: Миледи 2023",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 2,
+        "star": "Три мушкетера: Миледи / Les Trois Mousquetaires: Milady (Мартен Бурбулон / Martin Bourboulon) [2023, Франция, Германия, Испания, Бельгия, боевик, приключения, история, WEB-DL 2160p, HDR10, HDR10+, Dolby Vision] [Hybrid] Dub (Пифагор) + Sub Rus, Eng, Fra + Original Fra",
+      },
+      {
+        "key": "1080",
+        "n": 5,
+        "star": "Три мушкетера: Миледи / Les trois mousquetaires: Milady / The Three Musketeers - Part II: Milady (2023) BDRip [H.264/1080p]",
+      },
+      {
+        "key": "remux",
+        "n": 3,
+        "star": "Три мушкетёра: Миледи / Les Trois Mousquetaires: Milady / The Three Musketeers - Part II: Milady (2023) Blu-Ray Remux 2160p | 4K | HDR10 | Dolby Vision | D",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Убивать осознанно 2024",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 1,
+        "star": "Убивать осознанно / Achtsam Morden / Murder Mindfully [1 сезон] (2024) WEB-DL-HEVC 2160p | 4K | HDR | Dolby Vision P8 | P | Flarrow Films",
+      },
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Убивать осознанно (1 сезон: 1-8 серии из 8) / Achtsam Morden (Murder Mindfully) / 2024 / ЛМ (RuDub) / HEVC / WEB-DLRip (1080p)",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Дюна: Часть третья 2026",
+    "stars": [],
+    "type": "movie",
+  },
+  {
+    "label": "Бугония 2025",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 2,
+        "star": "Бугония / Bugonia / 2025 / ДБ, ПМ, АП (Сербин), СТ / 4K, HEVC, HDR, HDR10+, Dolby Vision P8 / WEB-DL (2160p)",
+      },
+      {
+        "key": "4k",
+        "n": 2,
+        "star": "Бугония / Bugonia (2025) WEB-DL [H.265/2160p] [4K, SDR, 8-bit]",
+      },
+      {
+        "key": "1080",
+        "n": 4,
+        "star": "Бугония / Bugonia (2025) BDRip 1080p | D, P, P2, L, A",
+      },
+      {
+        "key": "remux",
+        "n": 4,
+        "star": "Бугония / Bugonia / 2025 / ДБ, 2 x ПМ, ПД, АП (Сербин), СТ / 4K, HEVC, HDR, HDR10+, Dolby Vision P8 / Blu-Ray Remux (2160p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Невезучие 2003",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Невезучие / Tais-Toi! (2003) BDRip-HEVC 1080p от HEVC-CLUB | D",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Невезучие / Tais-toi! (Франсис Вебер) [1080p] [2003, Комедия, BDRemux]",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Сорвиголова: Рождённый заново 2025",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 8,
+        "star": "Сорвиголова: Рожденный заново / Daredevil: Born Again / Сезон: 1 / Серии: 1-9 из 9 (Джастин Бенсон) [2025, США, Фантастика, фэнтези, боевик, триллер, драма, HEVC, HDR10, Dolby Vision, WEB-DL 2160p, 4k] 7 x MVO + DVO + 2 x Dub + Original + Sub (Rus, Eng)",
+      },
+      {
+        "key": "4k",
+        "n": 2,
+        "star": "Сорвиголова: Рожденный заново (1 сезон: 1-9 серии из 9) / Daredevil: Born Again / 2025 / 3 x ДБ, 6 x ПМ, ПД, ЛМ, СТ / 4K, HEVC, SDR / WEB-DL (2160p)",
+      },
+      {
+        "key": "1080",
+        "n": 10,
+        "star": "Сорвиголова: Рожденный заново / Daredevil: Born Again [1 сезон] (2025) WEB-DL 1080p | D | Red Head Sound",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Одержимые 2024",
+    "stars": [
+      {
+        "key": "4k",
+        "n": 1,
+        "star": "Одержимые злом / Cuando acecha la maldad / When Evil Lurks (2023) WEB-DL 2160p | 4K | SDR | D, P",
+      },
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Одержимые / MalS / MadS (2024) WEB-DL [H264/1080p] [MVO]",
+      },
+      {
+        "key": "remux",
+        "n": 6,
+        "star": "Одержимые / MadS / 2024 / ПД, ЛО, СТ / 4K, HEVC, HDR, Dolby Vision P7 / Blu-Ray Remux (2160p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Репортаж: Апокалипсис 2014",
+    "stars": [
+      {
+        "key": "720",
+        "n": 2,
+        "star": "Репортаж: Апокалипсис / [REC] 4: Apocalipsis (Жауме Балагуэро / Jaume Balaguery) [2014, Испания, ужасы, BDRip] Dub + Original Spa + Sub Rus, Eng",
+      },
+      {
+        "key": "remux",
+        "n": 2,
+        "star": "Репортаж: Апокалипсис / [REC] 4: Apocalipsis / [REC] 4: Apocalypse (Жауме Балагеро / Jaume Balaguero) [2014, Испания, ужасы, BDRemux 1080p] Dub (SoulPro) + 2x VO (Хихикаюший доктор, zamez) + Sub Rus, Eng, Deu + Original Spa",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Ледниковый период 2: Глобальное потепление 2006",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 3,
+        "star": "Ледниковый период 2: Глобальное потепление / Ice Age: The Meltdown (2006) WEB-DL-HEVC 2160p | 4K | HDR | Dolby Vision Profile 8 | D, P2, A",
+      },
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "Ледниковый период 2: Глобальное потепление / Ice Age 2: The Meltdown (Карлос Салдана / Carlos Saldanha) [2006, США, комедия, приключения, семейный, мультфильм, BDRip 1080p] Dub",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Ледниковый период (Глобальное потепление) / Ice Age 2: The Meltdown / 2006 / ДБ / Blu-Ray Remux (1080p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Незнакомец 2021",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 1,
+        "star": "Незнакомец / The Stranger / 2022 / ПМ, СТ / WEB-DL (1080p)",
+      },
+      {
+        "key": "remux",
+        "n": 3,
+        "star": "Незнакомец / The Righteous (2021) BDRemux 1080p | AVC @ OKKO",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Кунг-фу Панда 4 2024",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 2,
+        "star": "Кунг-фу Панда 4 / Kung Fu Panda 4 (2024) WEB-DL-HEVC 2160p | 4K | HDR | Dolby Vision Profile 8 | D | Red Head Sound",
+      },
+      {
+        "key": "4k",
+        "n": 1,
+        "star": "Кунг-фу Панда 4 / Kung Fu Panda 4 (2024) WEB-DL [H.265/2160p] [4K, SDR, 10-bit]",
+      },
+      {
+        "key": "1080",
+        "n": 9,
+        "star": "Кунг-фу Панда 4 / Kung Fu Panda 4 (Майк Митчелл, Стефани Стайн / Mike Mitchell, Stephanie Stine) [2024, США, Китай, мультфильм, фэнтези, боевик, комедия, приключения, WEB-DL 1080p] MVO (Jaskier) + Dub (Red Head Sound) + Sub (Rus, Eng) + Original (Eng)",
+      },
+      {
+        "key": "remux",
+        "n": 4,
+        "star": "Кунг-фу Панда 4 / Kung Fu Panda 4 (2024) BDRemux 1080p | D, P",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Огни большого города 1931",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "Огни большого города / City Lights (Чарльз Чаплин / Charles Chaplin) [1931, США, комедия, драма, BDRip 1080p] [Criterion #680] Sub Rus + Original Eng",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Огни большого города / City Lights / 1931 / НК, СТ / Blu-Ray Remux (1080p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Бороуз 2026",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 3,
+        "star": "Бороуз (Городок) (1 сезон: 1-8 серии из 8) / The Boroughs / 2026 / ДБ (Videofilm Int.), СТ / 4K, HEVC, HDR, Dolby Vision P8 / WEB-DL (2160p)",
+      },
+      {
+        "key": "4k",
+        "n": 1,
+        "star": "Бороуз / Городок / The Boroughs [1 сезон] (2026) WEB-DL-HEVC 2160p | 4K | SDR | D | Videofilm Int.",
+      },
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Бороуз / Городок / The Boroughs [1 сезон] (2026) WEB-DL 1080p | D, P, L | Videofilm Int, HDrezka, LostFilm, Дубляжная",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Романс Х 1999",
+    "stars": [
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "Романс Х (X) / Romance (Катрин Брейя / Catherine Breillat) [1999, Франция, драма, мелодрама, эротика, BDRemux 1080p] MVO + Sub Rus, Eng, Fra + Original Fra",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Комната в Риме 2010",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 1,
+        "star": "Комната в Риме / Habitacion en Roma / Room in Rome (2010) BDRip [H.264/1080p]",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Расколотая битвой синева небес 2017",
+    "stars": [
+      {
+        "key": "4khdr",
+        "n": 1,
+        "star": "Расколотая Битвой Синева Небес / Dou Po Cang Qiong / Battle Through The Heavens (2017-2026) UHDTV [H.265/2160p] [4K, Dolby Vision Profile 5, 10-bit] (сезон 1-5, серии 1-281 из 290) [handmade remast ...",
+      },
+      {
+        "key": "4k",
+        "n": 1,
+        "star": "Расколотая битвой синева небес (1 сезон: 1-12 серии из 12 + 2 спэшла) / Fights Break Sphere / 2017 / ДБ / 4K, HEVC, SDR / WEB-DL (2160p)",
+      },
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "Doupo Cangqiong: Nian Fan | Dou Po Cang Qiong: Nian Fan | Расколотая битвой синева небес: Целый год [2022, TV, 45 из 52] WebRip 1080p HS+rus",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "О моём перерождении в слизь 2018",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 3,
+        "star": "О моем перерождении в слизь (ТВ-1) / Tensei shitara Slime Datta Ken / That Time I Got Reincarnated as a Slime [TV+Special] [24+1 из 24+1] [RUS(ext), JAP+Sub] [2018, приключения, фэнтези, сенэн, BDRip] [1080p]",
+      },
+      {
+        "key": "remux",
+        "n": 1,
+        "star": "О моем перерождении в слизь (ТВ-1) / Tensei Shitara Slime Datta Ken / That Time I Got Reincarnated as a Slime / TenSura [TV+Special] [24+1 из 24+1] [RUS(ext), JAP+Sub] [2018, приключения, фэнтези, сенэн, BDRemux] [1080p]",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Boris 2007",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 1,
+        "star": "Тяжесть цепей 2 / The Weight of Chains 2 (Борис Малагурски / Boris Malagurski) [2014, США, Великобритания, Канада, Швейцария, Хорватия, Сербия и Черногория, Македония, документальный, HDTVRip 1080p] Dub",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "Тело 2012",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 4,
+        "star": "Небесное тело / Corpo celeste / 2011 / ЛД, СТ / WEB-DL (1080p)",
+      },
+      {
+        "key": "720",
+        "n": 6,
+        "star": "Тело / The Body / El cuerpo (2012) BDRip-AVC от ExKinoRay | iTunes",
+      },
+      {
+        "key": "remux",
+        "n": 2,
+        "star": "Тело / El cuerpo (The Body) / 2012 / ДБ, АП (Карповский), ЛМ, ЛО, СТ / Blu-Ray Remux (1080p)",
+      },
+    ],
+    "type": "movie",
+  },
+  {
+    "label": "Киллер Севен 2018",
+    "stars": [
+      {
+        "key": "1080",
+        "n": 2,
+        "star": "Киллер Севен / Scissor Seven [05х01-05 из 10] (2024) WEBRip 1080p | NewStation",
+      },
+      {
+        "key": "720",
+        "n": 1,
+        "star": "Киллер Севен / Scissor Seven / Сезон: 1,2 / Серии: 1-20 из 24 (Сяофэн Хэ / He Xiaofeng) [2020, Китай, приключения, комедия, WEB-DL] Eng Dub + Rus Sub",
+      },
+    ],
+    "type": "tv",
+  },
+  {
+    "label": "За год до смерти я встретил тебя 2024",
+    "stars": [
+      {
+        "key": "720",
+        "n": 1,
+        "star": "За год до смерти я встретил тебя / Drawing Closer (2024) WEB-DLRip-AVC | L | Синема УС",
+      },
+    ],
+    "type": "movie",
+  },
+]
+`;

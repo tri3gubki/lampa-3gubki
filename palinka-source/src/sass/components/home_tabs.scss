@@ -1,0 +1,126 @@
+// Редизайн Главной (владелец, 2026-07-04): стеклянные зоны + вкладки-категории.
+
+// Общее «стекло» зоны (как модалки): тёмная полупрозрачная панель с блюром.
+@mixin home-glass-panel{
+    background: rgba(10, 4, 4, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 1.3em;
+    box-shadow: 0 0.5em 2em rgba(0, 0, 0, 0.25);
+}
+
+// Популярное: стеклянная зона БЕЗ заголовка — только карточки
+// (владелец 2026-07-05); модуль целиком −10% (масштаб em).
+.items-line--type-home-popular{
+    @include home-glass-panel;
+    font-size: 0.9em;            // весь модуль компактнее на 10%
+    margin: 0 1.5em;
+    padding: 0.1em 0.3em;
+
+    .items-line__body{
+        // Карточки −15% (как согласовано ранее); стекло теперь на контейнере.
+        font-size: 0.85em;
+        padding: 0;
+        margin: 0;
+    }
+    // Клипает scroll (overflow:hidden), поэтому запас под АНИМАЦИЮ фокуса
+    // (карточка на миг увеличивается, рамка вылезала за верх и резалась)
+    // должен жить ВНУТРИ scroll__content; снизу — ужать штатные ~1.5em.
+    // Селектор с .scroll--horizontal.scroll--mask: маска строк задаёт
+    // shorthand-padding с большей специфичностью — перебиваем её.
+    // Горизонталь: карточки ближе к краю стекла (владелец 2026-07-05
+    // «чуть влево»); 1.6em в ужатом контексте (0.9×0.85) = общая линия
+    // ~44px с пилюлями и строками вкладок.
+    .scroll--horizontal.scroll--mask .scroll__content,
+    .scroll__content{
+        padding-top: 1.35em;
+        padding-bottom: 0.7em;
+        padding-left: 1.6em;
+        padding-right: 1.6em;
+    }
+}
+
+// Строки контента вкладки: БЕЗ фона (владелец 2026-07-04 — тёмное стекло
+// только у Популярного и пилюль). Верхний паддинг scroll-контента остаётся:
+// клип overflow:hidden всё так же режет рамку фокуса при анимации.
+.items-line--type-home-glass{
+    .items-line__body{
+        margin: 0 1.5em;
+    }
+    .scroll--horizontal.scroll--mask .scroll__content,
+    .scroll__content{
+        padding-top: 1.35em;
+        padding-bottom: 0.7em;
+        padding-left: 1.4em;   // общая линия ~44px (вровень с Популярным)
+    }
+}
+
+// Строка вкладок.
+.items-line--type-home-tabs{
+    .items-line__body{
+        margin: 0.4em 1.5em;
+    }
+    // Пилюли слева, строка листается как обычный ряд (владелец 2026-07-05):
+    // первая пилюля всегда целиком, не влезшие справа доступны скроллом,
+    // края растворяются маской строки.
+    // Движок задаёт карточкам строки фикс-ширину — пилюлям нужна своя,
+    // по содержимому (иначе длинные названия вылезают за фон).
+    .card.home-tab{
+        width: auto !important;
+        min-width: 0;
+    }
+    // Первая пилюля на общей левой линии с карточками (~44px): перебиваем
+    // дефолтный отступ маски 2.5em.
+    .scroll--horizontal.scroll--mask .scroll__content,
+    .scroll__content{
+        padding-left: 1.4em;
+    }
+}
+
+.home-tab{
+    @include home-glass-panel;
+    border-radius: 0.8em;
+    // Размер вернулся к комфортному (2026-07-05): строка теперь листается,
+    // ужиматься под ширину экрана больше не нужно.
+    padding: 0.5em 1.05em 0.55em;
+    margin-right: 0.65em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &__title{
+        font-size: 1.15em;
+        font-weight: 600;
+        white-space: nowrap;
+        line-height: 1;   // ровное вертикальное центрирование кириллицы
+    }
+
+    &--active{
+        background: #fff;
+        border-color: #fff;
+
+        .home-tab__title{ color: #111; }
+    }
+
+    &.focus{
+        position: relative;
+
+        &::after{
+            content: '';
+            position: absolute;
+            top: -0.35em; left: -0.35em; right: -0.35em; bottom: -0.35em;
+            border: solid 0.22em #fff;
+            border-radius: 1.15em;
+            pointer-events: none;
+        }
+    }
+}
+
+// На слабых устройствах (perf low/mid) блюр дорог — глушим только его,
+// полупрозрачность остаётся.
+body:not(.perf--low):not(.perf--mid){
+    .items-line--type-home-popular .items-line__body,
+    .items-line--type-home-glass .items-line__body,
+    .home-tab{
+        backdrop-filter: blur(1em);
+    }
+}

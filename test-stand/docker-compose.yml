@@ -1,0 +1,73 @@
+# Герметичный тестовый стенд Лампы (фаза 1 миссии v2).
+# Изолирован от прод-стека (:8095): свой проект, своя сеть, свои тома.
+#   docker compose -p palinka-stand -f test-stand/docker-compose.yml up -d --build
+# Наружу торчит только PalinkaCore на :8097 (для смоука/тестов).
+name: palinka-stand
+
+networks:
+  standnet:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  stand_fixtures:
+  palinkacore_data:
+  palinkacore_downloads:
+
+services:
+  stand:
+    build: ./tool
+    command: sh -c "standtool gen -dir /fixtures && exec standtool serve -dir /fixtures -ip 172.28.0.50 -spec /searches.json"
+    volumes:
+      - stand_fixtures:/fixtures
+      - ./fixtures/searches.json:/searches.json:ro
+    networks:
+      standnet:
+        ipv4_address: 172.28.0.50
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9119/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  palinka-web:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: palinka-web:stand
+    environment:
+      # Пустой ключ TMDB: контент-полки упадут в состояния ошибок — This is
+      # fine: e2e фазы 1 проверяют навигацию/устойчивость, не контент.
+      PALINKACORE_TMDB_API_KEY: ""
+    ports:
+      - "8096:80"
+    networks:
+      - standnet
+    depends_on:
+      palinkacore:
+        condition: service_healthy
+
+  palinkacore:
+    build:
+      context: ../../palinkacore
+      dockerfile: Dockerfile
+      args:
+        VERSION: stand
+    image: palinkacore:stand
+    environment:
+      # Ключи по умолчанию пусты (торрент-путь их не требует; Главная graceful).
+      # Для e2e серверной Главной можно пробросить реальные:
+      #   docker compose -p palinka-stand --env-file ../.env -f docker-compose.yml up -d
+      PALINKACORE_TMDB_API_KEY: "${PALINKACORE_TMDB_API_KEY-}"
+      PALINKACORE_OMDB_API_KEY: "${PALINKACORE_OMDB_API_KEY-}"
+    volumes:
+      - palinkacore_data:/data
+      - palinkacore_downloads:/downloads
+    ports:
+      - "8097:8090"
+    networks:
+      - standnet
+    depends_on:
+      stand:
+        condition: service_healthy
