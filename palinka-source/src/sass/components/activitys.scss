@@ -1,0 +1,132 @@
+.activitys{
+    display: flex;
+    
+    &__slides{
+        position: relative;
+        width: 100%;
+    }
+}
+
+.activity{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease);
+
+    &__body{
+        position: relative;
+        opacity: 1;
+        transition: opacity var(--dur-base) var(--ease);
+    }
+
+    &__loader{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        background: url(../img/loader.svg) no-repeat 50% 50%;
+    }
+    
+    &--load{
+        .activity__body,
+        .activity__refresh{
+            opacity: 0;
+        }
+
+        .activity__loader{
+            display: block;
+        }
+    }
+
+    &--active{
+        opacity: 1;
+        z-index: 1;
+    }
+
+    // Модальный режим (владелец 2026-07-05): любая страница, кроме Главной, —
+    // окно поверх. Позицией/размером управляют отступы (Layer инлайн-ширину
+    // панели не задаёт, слои внутри меряются от панели). Шапка остаётся НАД
+    // окном как глобальный трей.
+    &--modal{
+        // Трей при открытом окне скрыт, поэтому центрируем по ВСЕМУ экрану:
+        // контейнер слайдов начинается ~3.5em от верха окна браузера —
+        // добираем разницу нижним отступом.
+        top: 0.6em;
+        left: 3.4em;
+        right: 3.4em;
+        bottom: 4.1em;
+        width: auto;
+        height: auto;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        background: rgba(12, 5, 5, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        box-shadow: 0 1.6em 5em rgba(0, 0, 0, 0.55);
+    }
+}
+
+// Пока открыто модальное окно: нижняя активность (и Главная — корень стопки)
+// не гасится, а остаётся фоном под блюром. Приём тот же, что у торрент-модала.
+body.modal-activity--open{
+    .activitys__slides > .activity:first-child,
+    .activitys__slides > .activity:nth-last-child(2){
+        opacity: 1;
+    }
+    .activitys__slides > .activity:not(.activity--active){
+        filter: blur(0.3em) brightness(0.5);
+        transition: opacity var(--dur-base) var(--ease), filter var(--dur-base) var(--ease);
+        pointer-events: none;
+    }
+}
+
+.activity-wait-refresh{
+    padding: $offset;
+    line-height: 1.4;
+
+    &__title{
+        font-size: 1.8em;
+        margin-bottom: 0.3em;
+    }
+
+    &__text{
+        font-size: 1.2em;
+        margin-bottom: 1.7em;
+        font-weight: 300;
+    }
+
+    &__items{
+        display: flex;
+        margin: 0 -0.5em;
+
+        > div{
+            padding: 0.5em;
+            width: 16.66%;
+
+            > div{
+                border-radius: var(--radius-sm);
+                background-color: var(--ink-50);
+
+                &:nth-child(1){
+                    padding-bottom: 150%;
+                    margin-bottom: 1em;
+                }
+
+                &:nth-child(2){
+                    height: 1.4em;
+                    width: 80%;
+                    margin-bottom: 1em;
+                }
+
+                &:nth-child(3){
+                    height: 1em;
+                    width: 20%;
+                }
+            }
+        }
+    }
+}

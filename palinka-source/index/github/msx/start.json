@@ -1,0 +1,6 @@
+{
+	"name": "Palinka",
+	"version": "latest",
+	"parameter": "content:{PREFIX}{domain}/msx/start.json",
+	"action": "link:{PREFIX}{domain}"
+}

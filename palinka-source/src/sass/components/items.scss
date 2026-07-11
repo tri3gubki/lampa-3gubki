@@ -1,0 +1,192 @@
+.items-line{
+    padding-bottom: 0;
+    
+    &__head{
+        padding: 0 $offset;
+        margin-bottom: 0.2em;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    // Кликабельный заголовок-КНОПКА (ведёт на страницу раздела): пилюля с иконкой,
+    // названием и шевроном; при фокусе — белая обводка как у карточек.
+    &__head--open{
+        position: relative;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0.5em 1.1em;
+        margin-left: calc(#{$offset} - 1.1em); // иконка вровень с карточками ряда
+        border-radius: var(--radius-xl);
+        transition: background-color 0.2s;
+
+        // шеврон «›» в конце, по центру по вертикали (CSS-стрелка, не глиф)
+        &::after{
+            content: '';
+            flex-shrink: 0;
+            width: 0.62em;
+            height: 0.62em;
+            margin-left: 0.75em;
+            border-top: 0.15em solid currentColor;
+            border-right: 0.15em solid currentColor;
+            transform: rotate(45deg);
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        &.focus{
+            background-color: var(--scrim-30);
+
+            // белая обводка вокруг всей кнопки (как .card.focus в card.scss)
+            &::before{
+                content: '';
+                position: absolute;
+                top: -0.1em;
+                left: -0.1em;
+                right: -0.1em;
+                bottom: -0.1em;
+                border: 0.3em solid var(--focus-ring);
+                border-radius: var(--radius-xl);
+                pointer-events: none;
+            }
+
+            &::after{
+                opacity: 0.9;
+            }
+        }
+    }
+
+    &__title{
+        font-size: 1.44em;
+        font-weight: 400;
+
+        // Иконка-«огонёк» категории + текст в одну строку, иконка в круглой
+        // миниатюре. Без display:flex .full-person сваливался в block —
+        // картинка ехала над текстом квадратом.
+        .full-person{
+            display: inline-flex;
+            align-items: center;
+
+            &__name{
+                font-size: 1em;
+            }
+
+            &__photo{
+                width: 2em;
+                height: 2em;
+                margin-right: 0.6em;
+                border-radius: 100%;
+                background-color: var(--ink-10);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                overflow: hidden;
+
+                > img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+
+                svg{
+                    width: 1em !important;
+                    height: 1em !important;
+                }
+            }
+
+            &--svg{
+                .full-person__photo{
+                    padding: 0.5em;
+                }
+            }
+        }
+    }
+
+    &__more{
+        margin-left: 2em;
+        padding: 0.4em 1em;
+        background: var(--scrim-30);
+        border-radius: 2em;
+
+        &.focus{
+            background-color: #fff;
+            color: #000;
+        }
+    }
+
+    &--type{
+        &-cards{
+            min-height: 24em;
+        }
+        &-collection{
+            min-height: 15em;
+        }
+        &-player-cards{
+            .items-line__head{
+                padding-left: 0.8em;
+            }
+            .items-line__body .scroll__content{
+                padding: 0 1em;
+            }
+        }
+        &-top{
+            .items-cards .card{
+                &:nth-child(1),
+                &:nth-child(2),
+                &:nth-child(3){
+                    margin-left: 6em;
+
+                    &::before{
+                        content: "1";
+                        position: absolute;
+                        top: 0.2em;
+                        right: 84%;
+                        font-size: 16em;
+                        color: #000000;
+                        font-weight: 900;
+                        -webkit-text-stroke: 0.01em #ffffff;
+                        z-index: -1;
+                    }
+                }
+
+                &:nth-child(2){
+                    margin-left: 4.5em;
+
+                    &::before{
+                        content: "2";
+                        right: 74%;
+                    }
+                }
+
+                &:nth-child(3){
+                    margin-left: 3.7em;
+
+                    &::before{
+                        content: "3";
+                        right: 82%;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.items-cards{
+    display: flex;
+    align-items: self-start;
+
+    .card--collection{
+        @media screen and (max-width: $media_md) {
+            width: 19.7em;
+        }
+    }
+}
+
+.items-line .mapping--line .card--collection{
+    @media screen and (max-width: $media_md) {
+        width: 19.7em;
+    }
+}

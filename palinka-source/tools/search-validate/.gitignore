@@ -1,0 +1,4 @@
+db.jsonl
+config.json
+*.bak
+night/

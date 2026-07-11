@@ -1,0 +1,41 @@
+.watched-history{
+    // Компактная информационная плашка под кнопками карточки: обнимает
+    // контент (не тянется на всю ширину), выровнена по левому краю кнопок.
+    // Не selector: действия по Enter нет, фокус пультом ей не нужен.
+    display: inline-flex;
+    align-items: center;
+    border-radius: .3em;
+    background-color: var(--scrim-30);
+    padding: 0.5em 1em;
+    margin-top: 0.2em;
+    margin-bottom: 1em;
+
+    &__icon{
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+
+        > svg{
+            width: 1.3em !important;
+            height: 1.3em !important;
+        }
+    }
+
+    &__body{
+        padding-left: 0.8em;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+
+        > span + span{
+            &::before{
+                content: '●';
+                font-size: 0.5em;
+                vertical-align: middle;
+                display: inline-block;
+                margin: 0 1em;
+                opacity: 0.6;
+            }
+        }
+    }
+}

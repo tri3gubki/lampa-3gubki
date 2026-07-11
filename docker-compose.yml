@@ -1,0 +1,81 @@
+# Единый стек: фронт Palinka (nginx-фасад) + бэкенд PalinkaCore + индекс mytracker.
+# Наружу торчит только :8095 — фронт и /lc/* (бэкенд) на одном origin.
+# dev=prod: локально на Mac и на сервере поднимается одинаково.
+# Требует, чтобы репо palinkacore и mytracker лежали рядом: ../palinkacore,
+# ../mytracker (см. ~/dev/). Для установки БЕЗ сборки из исходников есть
+# deploy/docker-compose.yml — готовые образы из ghcr.
+services:
+  palinka-web:
+    build: .
+    container_name: palinka-web
+    ports:
+      - "8095:80"
+    depends_on:
+      palinkacore:
+        condition: service_healthy
+    restart: unless-stopped
+    environment:
+      # API-ключ TMDB — подставляется nginx sub_filter в JS-выдачу при старте
+      # контейнера. По умолчанию — публичный ключ апстрим-движка (лежит в
+      # открытом коде yumata/lampa-source), поэтому стек работает без .env.
+      # Свой ключ — в .env (gitignored); .env.example в репо.
+      PALINKACORE_TMDB_API_KEY: "${PALINKACORE_TMDB_API_KEY:-4ef0d7355d9ffb5151e987764708ce96}"
+
+  palinkacore:
+    build:
+      context: ../palinkacore
+      dockerfile: Dockerfile
+      args:
+        VERSION: dev
+    image: palinkacore:local
+    container_name: palinkacore
+    # Как в deploy: ждём индекс, чтобы первый поиск не ловил connection refused
+    # (и его 90с-кэш), пока mytracker распаковывает базу.
+    depends_on:
+      mytracker:
+        condition: service_healthy
+    environment:
+      # OMDb (omdbapi.com) — рейтинги IMDb/Rotten Tomatoes/Metacritic на карточке.
+      # Ключ можно ввести в UI (Настройки → Рейтинги и подборки) — оно
+      # приоритетнее; env — фолбэк (в dev лежит в .env, gitignored).
+      PALINKACORE_OMDB_API_KEY: "${PALINKACORE_OMDB_API_KEY-}"
+      # TMDB — для СЕРВЕРНОЙ агрегации (лента Главной /api/v1/home, карточки и т.п.).
+      # Тот же ключ, что у фронта (palinka-web); дефолт — публичный ключ Palinka.
+      PALINKACORE_TMDB_API_KEY: "${PALINKACORE_TMDB_API_KEY:-4ef0d7355d9ffb5151e987764708ce96}"
+      # Trakt Client ID — сигналы «смотрят/качают» в умных полках Главной.
+      # Только публичные чтения (заголовок trakt-api-key), без OAuth. Можно
+      # ввести в UI (приоритетнее); env — фолбэк. Пусто → лента без Trakt.
+      PALINKACORE_TRAKT_CLIENT_ID: "${PALINKACORE_TRAKT_CLIENT_ID-}"
+    # Порт наружу не публикуем — доступ только через фасад palinka-web (/lc/*).
+    # Для отладки можно временно раскомментировать:
+    # ports:
+    #   - "8093:8090"
+    volumes:
+      - palinkacore_data:/data
+      - palinkacore_downloads:/downloads
+      # Широкий проброс — чтобы любой диск выбирался из UI (Настройки →
+      # Хранилище → «Выбрать папку») без правки compose под каждую папку.
+      - /mnt:/mnt
+      - /media:/media
+    restart: unless-stopped
+
+  # Индекс RuTracker (jacred-протокол, GET /status — healthcheck). Порт наружу
+  # не публикуем: PalinkaCore ходит на http://mytracker:9118 по имени сервиса
+  # (дефолт фронта, trackers.js). БД живёт в томе; при первом старте entrypoint
+  # заполняет её из /seed — в dev это снапшот живой базы владельца
+  # (../mytracker/scripts/make-snapshot.sh), в публичном образе снапшот запечён.
+  # Обновить dev-базу заново: docker compose down && docker volume rm palinka_mytracker_data
+  mytracker:
+    build:
+      context: ../mytracker
+    image: mytracker:local
+    container_name: mytracker
+    volumes:
+      - mytracker_data:/data
+      - ../mytracker/snapshot:/seed:ro
+    restart: unless-stopped
+
+volumes:
+  palinkacore_data:
+  palinkacore_downloads:
+  mytracker_data:

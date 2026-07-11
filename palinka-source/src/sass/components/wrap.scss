@@ -1,0 +1,87 @@
+.wrap{
+    display: flex;
+    position: relative;
+    z-index: 10;
+
+    &__left{
+        width: 6.5em;
+        // padding-top = высота шапки (~3.8em) + небольшой отступ. Верх
+        // .scroll-модуля встаёт ровно под шапкой — overflow:hidden режет
+        // прокручиваемый контент по нижнему краю шапки, кнопки не уезжают
+        // в её зону.
+        padding-top: 4em;
+        flex-shrink: 0;
+        margin-left: -6.5em;
+        z-index: 2;
+        position: relative;
+        transition: transform $speed;
+        will-change: transform;
+
+        .scroll--mask .scroll__content{
+            padding: 0.6em 0;
+        }
+
+        &--hidden{
+            visibility: hidden;
+        }
+    }
+
+    &__content{
+        flex-shrink: 0;
+        padding-top: 3.5em;
+        transition: transform $speed;
+        will-change: transform;
+
+        display: flex;
+
+        > *{
+            flex-grow: 1;
+        }
+    }
+}
+
+
+// menu--open сдвигает контент только на мобильных, где меню скрыто
+// и при открытии (через гамбургер) выезжает поверх. На десктопе/iPad
+// menu--always — меню уже всегда раскрыто, доп сдвиг от menu--open
+// после закрытия Select.show оставлял сдвиг и ломал layout.
+body.menu--open:not(.menu--always){
+    .wrap{
+        &__left{
+            transform: translate3d(6.5em, 0, 0);
+        }
+        &__content{
+            transform: translate3d(6.5em, 0, 0);
+        }
+    }
+    .background{
+        opacity: 0.5;
+    }
+}
+
+body.menu--always{
+    .wrap{
+        &__left{
+            // Меню всегда раскрыто во всю ширину — иконки + текст.
+            // Прозрачное (без background) — карточки выезжающие влево
+            // прячутся за счёт fade-mask на scroll-контейнере (см.
+            // sass/components/scroll.scss) + clip-path обрезает их.
+            width: 6.5em;
+            margin-left: 0;
+            visibility: visible;
+            transform: translate3d(0, 0, 0);
+            z-index: 5;
+        }
+    }
+}
+
+
+@media screen and (max-width: $media_md) {
+    body.menu--open{
+        .wrap{
+            &__left{
+                transform: translate3d(6.5em, 0, 0);
+            }
+        }
+    }
+}

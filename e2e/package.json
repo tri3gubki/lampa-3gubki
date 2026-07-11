@@ -1,0 +1,12 @@
+{
+  "name": "palinka-e2e",
+  "private": true,
+  "description": "Playwright-тесты Лампы поверх герметичного стенда (test-stand, фронт :8096)",
+  "scripts": {
+    "test": "playwright test",
+    "monkey": "MONKEY_STEPS=2000 playwright test tests/monkey.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

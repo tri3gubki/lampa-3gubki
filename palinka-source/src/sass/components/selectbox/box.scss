@@ -1,0 +1,228 @@
+.selectbox{
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 55;
+
+    &__layer{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+
+        @media screen and (max-width: $media_xm) {
+            backdrop-filter: blur(var(--blur-soft));
+        }
+    }
+
+    &__content{
+        // Тот же модальный стиль что и Settings (см. settings.scss).
+        // Desktop: fade+scale на месте; мобилка: bottom-sheet снизу.
+        position: fixed;
+        top: 50%;
+        right: $offset;
+        opacity: 0;
+        transform: translate3d(0, -50%, 0) scale(1);
+        // Единая анимация всех окон: плавный fade+scale из СВОЕГО центра,
+        // на месте — а не «вырастание» из угла. См. также settings.scss и
+        // animation-modal (.modal__content). Менялось по просьбе: окна
+        // должны появляться одинаково, по центру, без выезда сбоку.
+        transform-origin: center;
+        transition: opacity $speed, transform $speed;
+        pointer-events: none;
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        width: fit-content;
+        min-width: 22em;
+        max-width: 40%;
+        max-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        will-change: transform, opacity;
+
+        @media screen and (max-width: $media_md) {
+            max-width: 60%;
+        }
+
+        @media screen and (max-width: $media_sm) {
+            max-width: 80%;
+        }
+
+        @media screen and (max-width: $media_xm) {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+            right: 0;
+            top: unset;
+            bottom: 0;
+            max-height: none;
+            height: auto !important;
+            transition: none;
+            transform: translate3d(0, 100%, 0);
+            opacity: 1;
+            border-radius: 2em 2em 0 0;
+        }
+    }
+
+    &__head{
+        flex-shrink: 0;
+        padding: 2em;
+        padding-bottom: 0;
+    }
+
+    &__body{
+        display: flex;
+        min-height: 0;
+
+        @media screen and (max-width: $media_xm) {
+            height: auto !important;
+        }
+
+        > * {
+            width: 100%;
+        }
+
+        // Чуть больше воздуха сверху под заголовком, поменьше пустоты снизу.
+        .scroll--mask .scroll__content{
+            padding: 1.2em 0 1em;
+        }
+    }
+
+    &__title{
+        font-size: 2.2em;
+        font-weight: 300;
+    }
+
+    &__text{
+        line-height: 1.6;
+        padding: 1.5em 2em;
+
+        > div{
+            font-size: 1.2em;
+        }
+    }
+
+    &--fullsize{
+        .selectbox__content{
+            width: 100%;
+        }
+    }
+
+    // Окно по центру экрана + центрирование текста внутри. Используется для
+    // диалога выхода из приложения (см. activity.js → Select.show centered:true).
+    &--centered{
+        .selectbox__content{
+            @media screen and (min-width: $media_xm) {
+                right: auto;
+                left: 50%;
+                transform: translate3d(-50%, -50%, 0) scale(1);
+                transform-origin: center;
+                text-align: center;
+            }
+        }
+
+        .selectbox__head{
+            text-align: center;
+        }
+
+        .selectbox-item{
+            text-align: center;
+            padding-right: 2em;
+        }
+    }
+
+    // Окно, привязанное к вызвавшему элементу (Select.show({anchor})). JS
+    // (select.js positionAnchored) проставляет inline left/top по
+    // getBoundingClientRect якоря. Здесь сбрасываем дефолтные top:50% / right /
+    // центрирующий transform, оставляя только scale для анимации появления.
+    // Inline-координаты из JS перебивают эти reset-значения (инлайн > stylesheet).
+    &--anchored{
+        .selectbox__content{
+            @media screen and (min-width: $media_xm) {
+                top: 0;
+                left: 0;
+                right: auto;
+                bottom: auto;
+                min-width: 15em;
+                max-width: 24em;
+                transform: scale(1);
+                // Из центра — единый стиль появления окон (см. дефолт выше).
+                transform-origin: center;
+            }
+        }
+    }
+
+    // Окно прижатое к верху экрана по центру. Компактное (min-width
+    // меньше). Используется для contextual-меню типа long-press на карточке
+    // в Загрузках (Select.show top:true).
+    &--top{
+        .selectbox__content{
+            @media screen and (min-width: $media_xm) {
+                top: 4em;
+                right: auto;
+                left: 50%;
+                min-width: 18em;
+                max-width: 30em;
+                transform: translate3d(-50%, 0, 0) scale(1);
+                // Из центра — единый стиль появления окон (см. дефолт выше).
+                transform-origin: center;
+                text-align: center;
+            }
+        }
+
+        .selectbox__head{
+            text-align: center;
+        }
+
+        .selectbox-item{
+            text-align: center;
+            padding-right: 2em;
+        }
+    }
+}
+
+body.selectbox--open{
+    .selectbox{
+        &__layer{
+            display: block;
+        }
+        &__content{
+            // pointer-events задаём безусловно — иначе на мобилке (где
+            // действует только max-width блок ниже) окно остаётся
+            // pointer-events:none и тапы по пунктам не регистрируются.
+            pointer-events: auto;
+
+            @media screen and (min-width: $media_xm) {
+                opacity: 1;
+                transform: translate3d(0, -50%, 0) scale(1);
+            }
+
+            @media screen and (max-width: $media_xm) {
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        &--centered .selectbox__content{
+            @media screen and (min-width: $media_xm) {
+                transform: translate3d(-50%, -50%, 0) scale(1);
+            }
+        }
+
+        &--top .selectbox__content{
+            @media screen and (min-width: $media_xm) {
+                transform: translate3d(-50%, 0, 0) scale(1);
+            }
+        }
+
+        // Anchor-меню: финальный кадр анимации — только scale (позицию даёт
+        // inline left/top из JS). Без translate, иначе уехало бы от якоря.
+        &--anchored .selectbox__content{
+            @media screen and (min-width: $media_xm) {
+                transform: scale(1);
+            }
+        }
+    }
+}

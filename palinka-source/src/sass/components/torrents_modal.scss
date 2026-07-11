@@ -1,0 +1,425 @@
+// Окно выбора торрента для фильма (interaction/torrents_modal/movie.js).
+// Многошаговое: поиск → выбор качества → список торрентов.
+.torrents-modal{
+    position: fixed;
+    inset: 0;
+    z-index: 52;
+
+    &__layer{
+        position: absolute;
+        inset: 0;
+        background: var(--scrim-30);
+
+        @media screen and (max-width: $media_xm) {
+            backdrop-filter: blur(var(--blur-soft));
+        }
+    }
+
+    &__content{
+        position: relative;
+        z-index: 1;
+        width: 50em;
+        max-width: 80vw;
+        max-height: calc(100vh - 6em);
+        margin: 3em auto;
+        // Единая анимация появления окон (как Modal/downloads-modal): раньше
+        // торрент-модалка открывалась без анимации — выбивалась из ряда.
+        animation: animation-modal var(--dur-base) var(--ease);
+        // Базовый фон совпадает с settings/selectbox. При body.glass--style
+        // окно получает glass-стиль (см. sass/components/glass.scss).
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    // ===== Якорный поповер (шаги поиск + выбор качества, фильмы) =====
+    // Меню всплывает у кнопки («Смотреть»/«Раздачи»), БЕЗ затемнения, авто-размер
+    // под число качеств. Координаты задаёт JS (movie.positionAnchored). Только
+    // desktop/TV — на мобилке (max-width медиа ниже) окно остаётся bottom-sheet,
+    // поэтому эти override'ы под min-width.
+    &--anchored{
+        @media screen and (min-width: $media_xm) {
+            .torrents-modal__layer{
+                background: transparent;   // фон НЕ затемняем
+                backdrop-filter: none;
+            }
+            .torrents-modal__content{
+                position: fixed;           // left/top из JS (positionAnchored)
+                margin: 0;
+                width: max-content;        // авто-ширина под содержимое
+                min-width: 16em;
+                max-width: 26em;
+                // ~6 строк (сезоны/качества) + шапка; больше — тело скроллится
+                // (overflow-y:auto + scrollFocused доводит фокус в видимое).
+                // Качество (мало пунктов) до капа не достаёт → окно по содержимому.
+                max-height: 42em;   // растём вверх; positionAnchored ужмёт по месту над кнопкой
+                // «Приподнятость» над страницей вместо затемнения всего экрана:
+                // 1) тугая контактная тень по периметру (мягкая обводка со всех
+                //    сторон), 2) глубокий рассеянный нижний слой — окно как-будто
+                //    парит над контентом. Только вокруг окна, фон НЕ затемняется.
+                box-shadow:
+                    0 0 0 0.05em rgba(0, 0, 0, 0.25),
+                    0 0.2em 0.6em var(--scrim-35),
+                    0 1em 2.8em rgba(0, 0, 0, 0.55);
+            }
+            // Шапку (заголовок «Выберите качество/сезон» + счётчик) скрываем —
+            // чипы самодостаточны (как на мокапе). Верхний отступ даёт тело.
+            .torrents-modal__head{ display: none; }
+            .torrents-modal__body{
+                padding: 0.7em 0.7em 0.85em;
+                // ~5.5 строк: 5 целых + ПОЛОВИНА следующей (сезона) → «peek», видно
+                // что снизу есть ещё. Больше — тело скроллится. Качество (≤5 пунктов)
+                // до этого не достаёт → окно по содержимому. JS (positionAnchored)
+                // дополнительно сужает, если над кнопкой места меньше.
+                // Кап поднят 21em → 36em (запрос владельца: окно раздач должно
+                // вмещать больше строк, расти ВВЕРХ). Реальную высоту всё равно
+                // ограничивает positionAnchored местом над кнопкой-якорем.
+                max-height: 36em;
+                transition: -webkit-mask-image var(--dur-instant) ease, mask-image var(--dur-instant) ease;
+            }
+            // Затухание у краёв тела — визуальный сигнал прокрутки. Нижний край:
+            // половина строки тает (peek 6-го сезона). Верхний: появляется при
+            // прокрутке вниз. Классы тогглит JS (updateAnchorFade) по факту скролла.
+            .torrents-modal__body.is-fade-bottom:not(.is-fade-top){
+                -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+                        mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+            }
+            .torrents-modal__body.is-fade-top:not(.is-fade-bottom){
+                -webkit-mask-image: linear-gradient(to bottom, transparent 1%, #000 24%);
+                        mask-image: linear-gradient(to bottom, transparent 1%, #000 24%);
+            }
+            .torrents-modal__body.is-fade-top.is-fade-bottom{
+                -webkit-mask-image: linear-gradient(to bottom, transparent 1%, #000 20%, #000 80%, transparent 99%);
+                        mask-image: linear-gradient(to bottom, transparent 1%, #000 20%, #000 80%, transparent 99%);
+            }
+            // Компактные строки торрентов в якорном списке — чтобы ~3 строки +
+            // половина 4-й (peek) помещались в кап тела (21em).
+            .torrents-modal__torrent{ padding: 0.55em 0.9em; }
+            .torrents-modal__torrent-title{ font-size: 1.05em; margin-bottom: 0.28em; }
+            .torrents-modal__torrent-best{ margin-bottom: 0.28em; }
+        }
+    }
+
+    &__head{
+        flex-shrink: 0;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1em;
+        padding: 1em 1.4em 0.6em;
+    }
+
+    &__title{
+        flex: 1;
+        min-width: 0;
+        font-size: 1.5em;
+        font-weight: 300;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    // Счётчик «Найдено N · показано M» — справа в шапке.
+    &__counter{
+        flex-shrink: 0;
+        font-size: 0.95em;
+        opacity: 0.6;
+        white-space: nowrap;
+    }
+
+    &__body{
+        flex: 1;
+        min-height: 0;
+        // Нативная прокрутка длинных списков (сезоны/торренты). Фокус доводится
+        // в видимую область из JS (scrollFocused), т.к. Palinka.Scroll тут нет.
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 0.4em 1em 1em;
+
+        // Скрыть скроллбар (на ТВ не нужен).
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        &::-webkit-scrollbar{ display: none; }
+    }
+
+    &__list{
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+    }
+
+    // Тело вкладки в окне раздач (release_list.js): строки торрентов лежат
+    // внутри него, на уровень глубже __list — без своего gap они слипались
+    // (репорт владельца 2026-07-02).
+    &__tab-body{
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+    }
+
+    // ===== Статус (поиск / ничего не найдено) =====
+    &__status{
+        padding: 3em 1.5em;
+        text-align: center;
+        line-height: 1.5;
+    }
+
+    &__status-text{
+        font-size: 1.2em;
+        opacity: 0.8;
+    }
+
+    &__spinner{
+        width: 3em;
+        height: 3em;
+        margin: 0 auto 1em;
+        border: 0.25em solid rgba(255, 255, 255, 0.15);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: torrents-modal-spin 0.8s linear infinite;
+    }
+
+    // ===== Кнопка качества / сезона =====
+    &__quality,
+    &__season{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1em 1.2em;
+        background: var(--ink-05);
+        border-radius: var(--radius-md);
+
+        &.focus,
+        &.hover{
+            background-color: #fff;
+            color: #000;
+        }
+    }
+
+    &__quality-label,
+    &__season-label{
+        font-size: 1.3em;
+    }
+
+    &__quality-count,
+    &__season-count{
+        font-size: 1em;
+        min-width: 2em;
+        text-align: center;
+        padding: 0.2em 0.6em;
+        background: var(--scrim-30);
+        border-radius: var(--radius-lg);
+    }
+
+    &__quality.focus &__quality-count,
+    &__quality.hover &__quality-count,
+    &__season.focus &__season-count,
+    &__season.hover &__season-count{
+        background: rgba(0, 0, 0, 0.12);
+    }
+
+    // Бейдж «⬇ скачано» у сезона — слева от счётчика, зелёный (читаем и на белой
+    // focus-строке). margin-right:auto держит счётчик у правого края.
+    &__season-dl{
+        flex-shrink: 0;
+        margin-right: auto;
+        padding-left: 0.5em;
+        color: var(--accent-success);
+        font-size: 1.2em;
+        line-height: 1;
+    }
+    &__season.focus &__season-dl,
+    &__season.hover &__season-dl{
+        color: var(--accent-success-deep);
+    }
+
+    // ===== Строка торрента =====
+    // Контейнер: основная инфо (тап = смотреть) + кнопка «Скачать» справа.
+    &__torrent-row{
+        display: flex;
+        gap: 0.5em;
+        align-items: stretch;
+    }
+
+    &__torrent{
+        flex: 1;
+        min-width: 0;        // чтобы длинный заголовок обрезался, не распирал строку
+        padding: 0.8em 1.2em;
+        background: var(--ink-05);
+        border-radius: var(--radius-md);
+
+        &.focus,
+        &.hover{
+            background-color: #fff;
+            color: #000;
+        }
+    }
+
+    // «★ рекомендуем» — авто-выбор лучшей раздачи в бакете (по баллу: HDR под
+    // ТВ, источник, битрейт, озвучка, здоровье).
+    &__torrent-best{
+        display: inline-block;
+        margin-bottom: 0.45em;
+        padding: 0.12em 0.6em;
+        border-radius: var(--radius-md);
+        background-color: var(--accent-progress);
+        color: #fff;
+        font-size: 0.85em;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    // На фокусе строка становится белой — делаем бейдж тёмным для контраста.
+    &__torrent.focus &__torrent-best,
+    &__torrent.hover &__torrent-best{
+        background-color: var(--accent-success-deep);
+    }
+
+    // Кнопка «Скачать» в строке — отдельный фокусируемый элемент (навигация
+    // вправо от инфо). Тап = отправить раздачу в qBittorrent.
+    &__torrent-download{
+        flex-shrink: 0;
+        width: 6em;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25em;
+        background: var(--ink-05);
+        border-radius: var(--radius-md);
+        font-size: 0.82em;
+        text-align: center;
+
+        svg{
+            width: 1.7em;
+            height: 1.7em;
+        }
+
+        &.focus,
+        &.hover{
+            background-color: #fff;
+            color: #000;
+        }
+    }
+
+    &__torrent-title{
+        font-size: 1.1em;
+        line-height: 1.3;
+        // Короткое имя (фильм/сезон + год) — в ОДНУ строку с многоточием (раньше
+        // тут был сырой Title раздачи в 2 строки).
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 0.4em;
+    }
+
+    // Оригинальное имя релиза (release_list.js): многострочно, до 3 строк.
+    // -webkit-line-clamp работает и на старом WebKit (webOS/Apple TV).
+    &__torrent-title--raw{
+        font-size: 0.95em;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        word-break: break-word;
+    }
+
+    // Вкладки источника в окне раздач: [★ Топ] [Кинозал · N] [Рутрекер · M].
+    // НЕ sticky: верхний фейд-градиент (is-fade-top) маскирует весь скролл-
+    // контейнер, липкие вкладки в его зоне становились бы полупрозрачными.
+    &__tabs{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5em;
+        margin-bottom: 0.7em;
+        flex-shrink: 0;
+    }
+    &__tab{
+        padding: 0.3em 0.85em;
+        border-radius: 0.55em;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 0.95em;
+        white-space: nowrap;
+
+        &.is-active{ background: rgba(255, 255, 255, 0.22); }
+        &.focus,
+        &.hover{
+            background-color: #fff;
+            color: #000;
+        }
+    }
+
+    // Плотные бейджи раздачи (источник / HDR / озвучка / звук). Нейтральный
+    // чип + акцентный цвет текста по типу — читается и на тёмной строке, и на
+    // белой (фокус). Перенос на след. строку при нехватке места.
+    &__torrent-badges{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4em;
+        margin-bottom: 0.5em;
+
+        &:empty{ display: none; }
+    }
+
+    &__badge{
+        padding: 0.1em 0.55em;
+        border-radius: var(--radius-sm);
+        font-size: 0.82em;
+        font-weight: 500;
+        line-height: 1.5;
+        background: rgba(127, 127, 127, 0.18);
+        white-space: nowrap;
+
+        &.is-hdr{   color: #d99100; }   // HDR10+ / Dolby Vision
+        &.is-src{   color: #2f86d6; }   // Remux / WEB-DL / BDRip
+        &.is-voice{ color: var(--accent-success); }   // дубляж / много / саб
+        &.is-audio{ color: #8e5cd9; }   // Atmos / Lossless
+    }
+
+    &__torrent-meta{
+        display: flex;
+        gap: 1.2em;
+        font-size: 0.9em;
+        opacity: 0.8;
+    }
+
+    &__torrent.focus &__torrent-meta,
+    &__torrent.hover &__torrent-meta{
+        opacity: 0.9;
+    }
+
+    &__torrent-seeds{
+        flex-shrink: 0;
+
+        // Цвет здоровья по числу сидеров (зелёный — живая, жёлтый — средняя,
+        // красный — мало). Читаемо на тёмной и белой (фокус) строке.
+        &.is-health-hi{  color: var(--accent-success); }
+        &.is-health-mid{ color: #d99100; }
+        &.is-health-lo{  color: #d9534f; }
+    }
+
+    &__torrent-tracker{
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+
+    // Mobile — окно во всю ширину снизу.
+    @media screen and (max-width: $media_xm) {
+        &__content{
+            width: 100%;
+            max-width: none;
+            max-height: 85vh;
+            margin: 0;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            border-radius: 1em 1em 0 0;
+        }
+    }
+}
+
+@keyframes torrents-modal-spin{
+    100% { transform: rotate(360deg); }
+}

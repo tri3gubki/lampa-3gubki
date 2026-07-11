@@ -1,0 +1,358 @@
+// ===== Модалка серий сезона (открытие папки в Загрузках) =====
+// Поверх корня, со списком серий-карточек. Стиль зеркалит torrents-modal.
+.downloads-modal{
+    position: fixed;
+    inset: 0;
+    z-index: 52;
+
+    &__layer{
+        position: absolute;
+        inset: 0;
+        background: var(--scrim-30);
+        // Затемнение появляется/исчезает В СИНХРОНЕ с окном (fade), а не
+        // «щёлкает» мгновенно — иначе на открытии/закрытии экран моргает
+        // (затемнение и окно «не метчатся»).
+        opacity: 0;
+        transition: opacity var(--dur-fast);
+
+        @media screen and (max-width: $media_xm) {
+            backdrop-filter: blur(var(--blur-soft));
+        }
+    }
+
+    &.animate &__layer{
+        opacity: 1;
+    }
+
+    &__content{
+        position: relative;
+        z-index: 1;
+        // Та же ширина, что окно серий стрима (modal--medium = 60%) — было 64em/86vw
+        // (слишком широко). Блок с margin:auto заполняет до max-width и центрируется.
+        max-width: 60%;
+        // Сверху больше отступа — чтобы окно не прижималось к верхнему трею.
+        max-height: calc(100vh - 9em);
+        margin: 6em auto 3em;
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+
+        // Появление: чистый fade на месте (как остальные окна). Без scale —
+        // он провоцировал мигание поверх backdrop-filter на ТВ.
+        opacity: 0;
+        transition: opacity var(--dur-fast);
+        will-change: opacity;
+    }
+
+    &.animate &__content{
+        opacity: 1;
+    }
+
+    &__head{
+        flex-shrink: 0;
+    }
+
+    &__title{
+        padding: 1em 1.4em 0.6em;
+        font-size: 1.5em;
+        font-weight: 300;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &__body{
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        padding: 0.4em 1em 1em;
+        display: flex;
+        flex-direction: column;
+
+        // .scroll должен иметь ОГРАНИЧЕННУЮ высоту, иначе Palinka.Scroll меряет
+        // html.offsetHeight == высоте всего контента → «всё влезает» → скролл
+        // вниз не работает. flex:1 + min-height:0 даёт ему высоту тела окна.
+        > .scroll{
+            flex: 1;
+            min-height: 0;
+        }
+    }
+
+    // Мобилка — окно во всю ширину снизу (bottom-sheet), как у torrents-modal.
+    @media screen and (max-width: $media_xm) {
+        &__content{
+            width: 100%;
+            max-width: none;
+            max-height: 85vh;
+            margin: 0;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            border-radius: 1em 1em 0 0;
+            transform: translate3d(0, 100%, 0);
+            transition: transform var(--dur-fast);
+        }
+        &.animate &__content{
+            transform: translate3d(0, 0, 0);
+        }
+    }
+}
+
+.downloads{
+    &__state{
+        padding: 3em 2em;
+        text-align: center;
+        opacity: 0.85;
+        line-height: 1.5;
+
+        &--err{
+            opacity: 1;
+        }
+
+        &-title{
+            font-size: 1.2em;
+            margin-bottom: 0.5em;
+        }
+
+        &-descr{
+            opacity: 0.7;
+            font-size: 0.95em;
+        }
+    }
+}
+
+// Плейсхолдер 📁/🎬 поверх card__view — виден пока постер не загрузился.
+// После .downloads-card--loaded прячется чтобы не просвечивал сквозь постер.
+.downloads-card{
+    &__placeholder{
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3em;
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    &--loaded &__placeholder{
+        display: none;
+    }
+
+    .card__img{
+        transition: opacity var(--dur-fast);
+    }
+
+    // ===== Карточка эпизода (16:9 стоп-кадр) =====
+    // Внутри сезона сериала — постер заменён на TMDB still_path. Меняем
+    // aspect ratio с 2:3 на 16:9 чтобы кадр не растягивался/обрезался.
+    &--episode{
+        .card__view{
+            padding-bottom: 56.25%;
+        }
+    }
+
+    // ===== Overlay-иконка статуса торрента (▶/⏸) =====
+    // Информативная (не selector). Управление — через long-press menu.
+    // Стиль как у .head__action — белая иконка на тёмном полупрозрачном
+    // фоне со скруглением.
+    &__state{
+        position: absolute;
+        top: 0.5em;
+        right: 0.5em;
+        width: 2.2em;
+        height: 2.2em;
+        border-radius: 100%;
+        // Без backdrop-filter намеренно: каждый такой бейдж — отдельный слой
+        // перекомпоновки, и когда поверх грида открывается окно/модалка, WebKit
+        // на ТВ переcompos-ит их разом → мигание (заметнее всего на странице
+        // загрузок). Плотный solid-фон читается так же.
+        background-color: rgba(0, 0, 0, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        pointer-events: none;
+        z-index: 2;
+
+        > svg{
+            width: 1.4em !important;
+            height: 1.4em !important;
+        }
+    }
+
+    // ===== Прогресс скачивания =====
+    // Бейдж процента (верх-лево, не пересекается со ▶/⏸ справа) + тонкий
+    // бар по низу постера. Видны пока скачано < 100%.
+    &__pct{
+        position: absolute;
+        top: 0.5em;
+        left: 0.5em;
+        padding: 0.15em 0.55em;
+        border-radius: var(--radius-md);
+        // Без backdrop-filter (см. __state) — меньше слоёв перекомпоновки.
+        background-color: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        font-size: 0.95em;
+        font-weight: 500;
+        line-height: 1.35;
+        white-space: nowrap;          // «84.32 Мбит/с» не должно переноситься на 2 строки
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    // Бейдж кэш/навсегда (W8) — компактная иконка-пилюля в правом НИЖНЕМ углу,
+    // над прогресс-баром: верх занят процентом+скоростью (слева) и play/pause
+    // (справа), там бейдж перекрывался. Без длинных подписей: ⏳N / 🔖.
+    &__badge{
+        position: absolute;
+        bottom: 1.15em;
+        right: 0.5em;
+        display: inline-flex;
+        align-items: center;
+        height: 1.7em;
+        padding: 0 0.5em;
+        border-radius: 1em;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(4px);
+        color: #fff;
+        font-size: 0.82em;
+        font-weight: 500;
+        line-height: 1;
+        pointer-events: none;
+        z-index: 2;
+        white-space: nowrap;
+
+        // Тонкая цветная окантовка вместо сплошной заливки — аккуратнее.
+        &--cache{ box-shadow: inset 0 0 0 1.5px rgba(240, 170, 40, 0.9); }   // кэш — янтарь
+        &--saved{ box-shadow: inset 0 0 0 1.5px rgba(60, 200, 130, 0.9); }   // навсегда — зелёный
+    }
+
+    &__bar{
+        position: absolute;
+        // Отступ от краёв постера + скругление — чтобы бар не залезал на
+        // белую focus-обводку карточки.
+        left: 0.5em;
+        right: 0.5em;
+        bottom: 0.5em;
+        height: 0.32em;
+        border-radius: 0.32em;
+        background-color: var(--scrim-50);
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 2;
+
+        > i{
+            display: block;
+            height: 100%;
+            border-radius: 0.32em;
+            background-color: var(--accent-progress);   // зелёный — качается
+            transition: width var(--dur-base), background-color var(--dur-fast);
+        }
+
+        // На паузе — янтарный, чтобы отличать от активной загрузки.
+        &--paused > i{
+            background-color: var(--accent-paused);
+        }
+    }
+}
+
+// ===== Карточки строки «Загрузки» на Главной (узкие постеры) =====
+// На постер-карточке Главной «2% · 84.32 Мбит/с» не влезает в верхний угол:
+// переносится на 2 строки и наезжает на ▶/⏸. Кладём процент+скорость
+// ЦЕНТРИРОВАННОЙ пилюлей по НИЗУ карточки (полная ширина в запасе, одна строка),
+// а бейджи разводим по верхним углам — ничего не пересекается.
+.downloads-card--row{
+    .downloads-card__pct{
+        top: auto;
+        bottom: 1.1em;                          // ровно над прогресс-баром (bottom:0.5em h:0.32em)
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);            // пилюля по центру, ужимается под текст
+        max-width: calc(100% - 1em);
+        overflow: hidden;
+        text-overflow: ellipsis;                // подстраховка на совсем экстремальной ширине
+        font-size: 0.82em;
+    }
+
+    // Кэш/навсегда (⏳/🔖) — в ВЕРХНИЙ-левый угол (низ занят полосой процента,
+    // верх-право — play/pause): так ничего не пересекается.
+    .downloads-card__badge{
+        top: 0.5em;
+        bottom: auto;
+        left: 0.5em;
+        right: auto;
+    }
+}
+
+// ===== Список серий в модалке сезона — ТА ЖЕ строка, что в окне стрима =====
+// Используем класс .torrent-serial (его CSS глобальный, см. torrent.scss) → вид
+// 1-в-1 с окном выбора серий стрима. Здесь только контейнер-колонка + qBit-
+// прогресс поверх строки (бар по низу, % верх-лево; .torrent-serial position:
+// relative — оверлеи позиционируются по строке).
+.downloads-rows{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+// Строка серии в окне Загрузок = .torrent-serial с ДВУМЯ полосами: загрузки
+// (.downloads-card__bar) и досмотра (.time-line, её рисует SerialRow). Ставим их
+// друг над другом В ПОТОКЕ content (не absolute → не внахлёст), одинаковой длины
+// (как .time-line), с маленьким зазором. Полоса загрузки — сверху.
+.downloads-modal .torrent-serial{
+    .downloads-card__bar{
+        position: static;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: auto;                                // на всю ширину content, как .time-line
+        margin-top: 0.5em;
+        background-color: var(--ink-30); // трек как у .time-line (был тёмный)
+    }
+    .time-line{
+        margin-top: 0.35em;                          // маленький зазор между полосами (было 1em)
+    }
+}
+
+// ===== Карточка-заглушка «Подготовка…» =====
+// Мгновенно после «Скачать» (постер/название из meta), пока бэкенд тянет
+// метаданные и создаёт файл. Сменяется реальной карточкой, когда файл появится.
+.downloads-card--pending{
+    .downloads-card__pending{
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.7em;
+        background: var(--scrim-50);
+        z-index: 3;
+        pointer-events: none;
+    }
+    .downloads-card__pending-spin{
+        width: 2.4em;
+        height: 2.4em;
+        border: 0.22em solid rgba(255, 255, 255, 0.25);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: downloads-pending-spin 0.8s linear infinite;
+    }
+    .downloads-card__pending-text{
+        font-size: 1.1em;
+        font-weight: 500;
+        opacity: 0.95;
+    }
+}
+
+@keyframes downloads-pending-spin{ 100% { transform: rotate(360deg); } }
+
+/* Проценты + скорость на строке серии (рядом с полосой загрузки) */
+.downloads-card__rowpct{
+    margin-top: 0.3em;
+    font-size: 0.85em;
+    color: var(--ink-50);
+}

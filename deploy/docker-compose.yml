@@ -1,0 +1,98 @@
+# Palinka — установка из готовых образов (ничего собирать не нужно).
+#
+#   mkdir palinka && cd palinka
+#   curl -fsSLO https://github.com/tri3gubki/palinka/releases/latest/download/docker-compose.yml
+#   docker compose up -d
+#
+# Через пару минут интерфейс доступен на http://<адрес-сервера>:8095
+# (первый старт распаковывает базу RuTracker из образа — это единоразово).
+#
+# Всё работает из коробки. Опционально (всё — прямо в интерфейсе):
+#   - рейтинги IMDb/RT и точные подборки — Настройки → Рейтинги и подборки
+#     (бесплатные ключи OMDb/Trakt, инструкция в описании полей)
+#   - логин/пароль Kinozal — Настройки → Парсеры
+#   - папка загрузок — Настройки → Хранилище → «Выбрать папку»
+#   - для headless-настройки есть .env (см. .env.example) — env лишь фолбэк
+#   - обновление: docker compose pull && docker compose up -d
+services:
+  # Веб-интерфейс + nginx-фасад: наружу только этот порт, бэкенд — через /lc/*.
+  palinka-web:
+    image: ghcr.io/tri3gubki/palinka-web:latest
+    container_name: palinka-web
+    ports:
+      - "8095:80"
+    depends_on:
+      palinkacore:
+        condition: service_healthy
+    restart: unless-stopped
+    environment:
+      # По умолчанию — публичный TMDB-ключ апстрим-движка; свой — через .env.
+      PALINKACORE_TMDB_API_KEY: "${PALINKACORE_TMDB_API_KEY:-4ef0d7355d9ffb5151e987764708ce96}"
+
+  # Бэкенд: торрент-поиск, загрузки, догоняющий стрим, TMDB-агрегация.
+  palinkacore:
+    image: ghcr.io/tri3gubki/palinkacore:latest
+    container_name: palinkacore
+    restart: unless-stopped
+    # Ждём индекс: иначе первый поиск сразу после `up` уходит в connection
+    # refused (база mytracker ещё распаковывается) и 90с лежит в кэше.
+    depends_on:
+      mytracker:
+        condition: service_healthy
+    environment:
+      PALINKACORE_TMDB_API_KEY: "${PALINKACORE_TMDB_API_KEY:-4ef0d7355d9ffb5151e987764708ce96}"
+      # OMDb/Trakt проще ввести в интерфейсе (Настройки → Рейтинги и подборки);
+      # env ниже — фолбэк для headless-установок, настройка из UI приоритетнее.
+      PALINKACORE_OMDB_API_KEY: "${PALINKACORE_OMDB_API_KEY-}"
+      PALINKACORE_TRAKT_CLIENT_ID: "${PALINKACORE_TRAKT_CLIENT_ID-}"
+    volumes:
+      - palinkacore_data:/data
+      # Скачиваемое видео. Чтобы хранить на своём диске, замени на bind:
+      #   - /path/to/downloads:/downloads
+      - palinkacore_downloads:/downloads
+      # Широкий проброс — чтобы любой диск выбирался из UI (Настройки →
+      # Хранилище → «Выбрать папку») без правки compose под каждую папку.
+      - /mnt:/mnt
+      - /media:/media
+
+  # Индекс RuTracker (638k+ видео-раздач запечены в образ; jacred-протокол).
+  # Порт наружу не публикуется — PalinkaCore ходит на http://mytracker:9118
+  # внутри сети стека. При первом старте база распаковывается в том.
+  mytracker:
+    image: ghcr.io/tri3gubki/mytracker:latest
+    container_name: mytracker
+    restart: unless-stopped
+    volumes:
+      - mytracker_data:/data
+    # Дублирует HEALTHCHECK образа с увеличенным start_period: первый старт
+    # копирует 1.1ГБ seed-базы, на медленном диске (RPi/NAS) 30с не хватало —
+    # unhealthy, и scraper не стартовал с первого `up`.
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "-O", "/dev/null", "http://127.0.0.1:9118/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 300s
+
+  # Демон свежести индекса: находит новые раздачи и обновляет сидеров напрямую
+  # с RuTracker (работает из сетей, где RuTracker доступен). Стартует после
+  # готовности сервера, чтобы не гоняться за распаковкой базы.
+  mytracker-scraper:
+    image: ghcr.io/tri3gubki/mytracker:latest
+    container_name: mytracker-scraper
+    command: ["/usr/local/bin/scraper", "-config", "/config.json"]
+    # Унаследованный healthcheck образа проверяет :9118 — это про server,
+    # scraper портов не слушает и без отключения вечно «unhealthy».
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+    depends_on:
+      mytracker:
+        condition: service_healthy
+    volumes:
+      - mytracker_data:/data
+
+volumes:
+  palinkacore_data:
+  palinkacore_downloads:
+  mytracker_data:

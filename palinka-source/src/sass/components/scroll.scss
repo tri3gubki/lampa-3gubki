@@ -1,0 +1,99 @@
+.scroll{
+    display: flex;
+
+    &__content{
+        padding: $offset 0;
+        width: 100%;
+
+    
+        @media screen and (max-width: $media_xs) {
+            padding: 1em 0;
+        }
+    }
+
+    &__body{
+        transition: transform var(--dur-base);
+        will-change: transform;
+
+        &.notransition,
+        &.transition-reset{
+            transition: unset
+        }
+    }
+}
+
+.scroll{
+    &--over{
+        overflow: hidden;
+    }
+
+    &--mask{
+        // Сверху без fade (заголовки rows читаются без полупрозрачности),
+        // снизу плавный fade-out для красивого затухания на нижнем крае.
+        mask-image: linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 92%, rgba(255,255,255,0) 100%);
+
+        .scroll__content{
+            padding: 0.7em 0 2.5em;
+
+            @media screen and (max-width: $media_xs) {
+                padding: 0.7em 0 $offset;
+            }
+        }
+    }
+
+    &--horizontal{
+        // overflow обрезает по границе scroll-зоны = правому краю меню.
+        // Карточки выезжающие за левый край физически отсекаются — не
+        // торчат полу-обрезанными из-под прозрачного меню.
+        overflow: hidden;
+
+        .scroll__content{
+            // Вертикальный padding: top 0.6em — минимум под focus-обводку
+            // карточки (.card.focus .card__view::after { top: -0.5em }),
+            // чтобы заголовок ряда был ближе к карточкам. bottom 1.5em —
+            // воздух между рядами (items-line padding-bottom убран).
+            padding: 0.6em $offset 1.5em;
+        }
+
+        &.scroll--mask{
+            // Mask с fade-out на обоих краях — на левом плавно затухают
+            // выезжающие карточки (полу-карточка не торчит резко), на
+            // правом обычный fade-out для следующей карточки.
+            // Края ДИНАМИЧЕСКИЕ (владелец 2026-07-05): в покое
+            // (scroll--at-start) левого fade нет — первая карточка/пилюля
+            // видна чётко, затухание только когда строка уехала; в конце
+            // (scroll--at-end) симметрично гаснет правый fade. Классы
+            // ставит scroll.js (updateEdgeClasses).
+            mask-image: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 4%, rgba(255,255,255,1) 92%, rgba(255,255,255,0) 100%);
+            transition: mask-image var(--dur-instant) ease, -webkit-mask-image var(--dur-instant) ease;
+
+            &.scroll--at-start{
+                mask-image: linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 92%, rgba(255,255,255,0) 100%);
+            }
+            &.scroll--at-end{
+                mask-image: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 4%, rgba(255,255,255,1) 100%);
+            }
+            &.scroll--at-start.scroll--at-end{
+                mask-image: none;
+            }
+
+            .scroll__content{
+                padding: 0.6em 2.5em 1.5em;
+
+                @media screen and (max-width: $media_xs) {
+                    padding: 0.6em $offset 1.5em;
+                }
+            }
+        }
+    }
+
+    &--nopadding{
+        .scroll__content{
+            padding: 0;
+        }
+    }
+
+    &--horizontal-scroll{
+        cursor: ew-resize
+    }
+}

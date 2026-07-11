@@ -1,0 +1,80 @@
+/* Статус-панель буферизации (interaction/torrent.js preload) — живёт внутри
+   loading-layer (вариант .loading-layer--preload). Все значения из токенов. */
+
+/* Заголовок слоя гасится (setText('')) — без слова «Буферизация»/«Загрузка». */
+.loading-layer__text:empty{ display: none; }
+
+/* Вариант слоя под окно буферизации: штатный бокс — flex-row со space-between и
+   спиннером .loading-layer__ico слева, из-за чего панель уезжала вправо. Здесь
+   убираем левый спиннер (он переехал в строку к процентам), делаем бокс блочным,
+   центрированным и аккуратным (скруглён, скрим + лёгкий blur + тень). */
+.loading-layer--preload{
+    .loading-layer__box{
+        display: block;
+        min-width: 0;
+        padding: 1em 1.5em 1.05em;
+        border-radius: var(--radius-lg);
+        background: var(--scrim-85);
+        box-shadow: var(--shadow-pop);
+        backdrop-filter: blur(var(--blur-soft));
+        -webkit-backdrop-filter: blur(var(--blur-soft));
+    }
+    .loading-layer__ico,
+    .loading-layer__text{ display: none; }
+}
+
+.preload-status{
+    width: 30em;
+    max-width: 80vw;
+    text-align: center;
+
+    &__bar{
+        height: 0.4em;
+        border-radius: var(--radius-pill);
+        background: var(--ink-10);
+        overflow: hidden;
+
+        > i{
+            display: block;
+            height: 100%;
+            border-radius: var(--radius-pill);
+            background: var(--accent-progress);
+            transition: width var(--dur-slow) var(--ease);
+        }
+    }
+
+    &__row{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0.9em;
+        font-size: 1.1em;
+
+        span + span{ margin-left: 1em; }
+        /* Пустые скорость/сиды не оставляют зазор (спиннер не трогаем — он :empty) */
+        .preload-status__speed:empty,
+        .preload-status__peers:empty{ display: none; }
+    }
+
+    /* Спиннер рядом с процентами (вместо штатного .loading-layer__ico слева). */
+    &__spin{
+        width: 1.05em;
+        height: 1.05em;
+        border-radius: 50%;
+        border: 0.13em solid var(--ink-20);
+        border-top-color: var(--accent-progress);
+        animation: preload-spin 0.8s linear infinite;
+    }
+
+    &__pct{ font-weight: 600; }
+    &__speed, &__peers{ color: var(--ink-50); }
+
+    &__diag{
+        min-height: 1.3em;
+        margin-top: 0.6em;
+        color: var(--accent-paused);
+        font-size: 0.95em;
+    }
+}
+
+@keyframes preload-spin{ to{ transform: rotate(360deg); } }

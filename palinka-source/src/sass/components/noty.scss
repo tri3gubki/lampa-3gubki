@@ -1,0 +1,30 @@
+.noty{
+    position: fixed;
+    left: 50%;
+    bottom: 1.5em;
+    z-index: 99;
+    max-width: 80%;
+    background: rgba(38, 40, 41, 0.92);
+    backdrop-filter: blur(var(--blur-soft));
+    color: #fff;
+    border-radius: var(--radius-lg);
+    transform: translate(-50%, calc(100% + 1.5em));
+    transition: transform var(--dur-base), opacity var(--dur-base);
+    opacity: 0;
+    line-height: 1.4;
+    box-shadow: 0 0.6em 1.5em var(--scrim-35);
+
+    &__body{
+        padding: 0.8em 1.4em;
+        text-align: center;
+    }
+
+    &__text{
+        font-size: 1.05em;
+    }
+
+    &--visible{
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
